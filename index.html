@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Humraahi Circle</title>
+<meta name="claude:search" content="Humraahi Circle is a senior-friendly companionship website for older adults in India, with friend profiles and Teach and Share badges, interest circles, local events with accessibility and comfort tags, RSVP and family sharing, a story wall with voice notes, simulated video calls, friend and group chat, and a labelled AI companion bot with a scam-check helper. It has large text controls, an English and Hindi toggle, read-aloud, voice typing, a daily tea-time prompt card, a large-print weekly summary, a box-breathing timer and privacy controls. Ivory, soft maroon and gold, like a calm community-centre noticeboard app with a bottom tab bar on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&display=swap">
+<style>
+/* Sandalwood light theme: ivory, soft maroon and gold. Always light, for comfortable daytime reading. */
+:root{color-scheme:light;--bg:#FDFBF7;--card:#FFFFFF;--ink:#2B2118;--muted:#5C4B3F;--teal:#A13D4C;--on-teal:#FFFFFF;--soft:#F8EDEE;--terra:#F0C04F;--terra-ink:#7A5608;--accent-line:#B07D12;--warm:#FDF3DA;--line:#EEE2D2;--line-strong:#A3917C;--shadow:0 2px 0 #F3E9DC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+::placeholder{color:var(--muted);opacity:1}
+html{font-size:18px;scroll-padding-top:150px}html.fs-s{font-size:16px}html.fs-l{font-size:21px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .4em;font-weight:700;color:var(--teal)}h1{font-size:clamp(1.8rem,4vw,2.7rem)}h2{font-size:clamp(1.4rem,3vw,1.9rem)}h3{font-size:1.15rem}
+p{margin:0 0 .8em}a{color:var(--teal)}
+button,.btn,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:48px;padding:.4em 1.05em;border-radius:12px;border:2px solid var(--teal);background:var(--teal);color:var(--on-teal);font-weight:600;cursor:pointer;text-decoration:none;line-height:1.2}
+.btn.ghost{background:transparent;color:var(--teal)}.btn.terra{background:var(--terra);border-color:var(--terra);color:#2B2118}.btn.sm{min-height:44px;padding:.3em .8em;font-size:.92rem}
+.btn[aria-pressed=true]{background:var(--teal);color:var(--on-teal)}
+:focus-visible{outline:3px solid var(--accent-line);outline-offset:3px}
+svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(clamp(16px,3vw,32px),env(safe-area-inset-right)) 0 max(clamp(16px,3vw,32px),env(safe-area-inset-left))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px);box-shadow:var(--shadow)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.chip{display:inline-flex;align-items:center;gap:.3em;padding:.15em .7em;border-radius:99px;background:var(--soft);color:var(--ink);font-size:.85rem;font-weight:500}
+.chip.terra{background:var(--warm)}.chip.ok{background:var(--teal);color:var(--on-teal)}
+label{font-weight:600}input[type=text],input[type=tel],input[type=time],select,textarea{width:100%;min-height:48px;padding:.5em .75em;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:max(16px,1rem)}
+textarea{min-height:140px;resize:vertical}
+.check{display:flex;gap:.6em;align-items:center;min-height:48px;font-weight:500;cursor:pointer}.check input{width:24px;height:24px;accent-color:var(--teal)}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.sample{font-size:.8rem;color:var(--muted);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}
+.logo{width:48px;height:48px;flex:none}
+.brand b{display:block;font-size:1.35rem;line-height:1.05;color:var(--teal)}.brand span{font-size:.85rem;color:var(--muted)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--teal);border-radius:12px;overflow:hidden}
+.seg button{min-height:44px;min-width:48px;padding:0 .7em;border:0;background:transparent;color:var(--teal);font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on-teal)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin}
+nav.tabs a{flex:none;display:flex;align-items:center;gap:.45em;min-height:48px;padding:.3em .9em;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;border:2px solid transparent}
+@media(max-width:760px){header{position:static}html{scroll-padding-top:10px}}
+nav.tabs a:hover{background:var(--soft)}nav.tabs a[aria-current=page]{background:var(--soft);border-color:var(--teal);color:var(--teal)}
+</style>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home" aria-label="Humraahi Circle home">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#A13D4C"/><path d="M14 27c0-5 4-8 8-8M34 27c0-5-4-8-8-8" stroke="#FDFBF7" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 36s-9-5-9-11a4.5 4.5 0 019-1.5A4.5 4.5 0 0133 25c0 6-9 11-9 11z" fill="#F0C04F"/></svg>
+      <div><b data-i="brand">Humraahi Circle</b><span data-i="tagline">Connecting Hearts, Creating Memories</span></div>
+    </a>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Language"><button id="lang-en" data-lang="en">EN</button><button id="lang-hi" data-lang="hi">हिंदी</button></div>
+      <div class="seg" role="group" aria-label="Text size"><button data-fs="s" aria-label="Smaller text">A-</button><button data-fs="m" aria-label="Normal text">A</button><button data-fs="l" aria-label="Larger text">A+</button></div>
+      <button class="btn ghost sm" id="open-prefs"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-i="prefs">Preferences</span></button>
+      <button class="btn ghost sm" id="open-privacy"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="privacy">Privacy</span></button>
+    </div>
+  </div>
+  <nav class="wrap tabs" id="tabs" aria-label="Main"></nav>
+</header>
+
+<main id="main">
+<style>
+.view{padding-block:28px 56px}
+.hero{display:grid;gap:24px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;background:var(--soft);border-radius:24px;padding:clamp(18px,3.5vw,40px);margin-bottom:28px}
+.hero svg.art{width:100%;height:auto;max-height:360px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg.art{max-height:230px;order:-1}}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.moods button{display:grid;justify-items:center;gap:4px;padding:10px 4px;min-height:92px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:.85rem;font-weight:600;line-height:1.15}
+.moods button svg{width:38px;height:38px}
+.moods button[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:var(--on-teal)}
+.qcards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.qcard{display:flex;gap:12px;align-items:flex-start;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-height:110px}
+.qcard:hover{border-color:var(--teal)}.qcard .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--teal);flex:none}
+.qcard b{display:block;font-size:1.05rem}.qcard span{font-size:.88rem;color:var(--muted)}
+.tea{display:grid;gap:18px;grid-template-columns:auto minmax(0,1fr);align-items:center;border-left:8px solid var(--terra)}
+.tea .when{display:grid;place-items:center;width:110px;height:110px;border-radius:20px;background:var(--warm);text-align:center;line-height:1.1;font-weight:700;color:var(--terra-ink)}
+.tea .when b{font-size:1.7rem;display:block}
+@media(max-width:520px){.tea{grid-template-columns:1fr}}
+.sec-h{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin:34px 0 14px}
+</style>
+<section class="view" id="v-home" aria-labelledby="h-home"></section>
+
+<style>
+.prof{display:grid;gap:10px;align-content:start}
+.prof .who{display:flex;gap:14px;align-items:center}
+.av{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-weight:700;font-size:1.3rem;color:#2B2118;flex:none}
+.av.s{width:46px;height:46px;font-size:1rem}
+.badge-v{display:inline-flex;align-items:center;gap:.3em;padding:.2em .7em;border-radius:8px;background:var(--teal);color:var(--on-teal);font-size:.8rem;font-weight:600}
+.match{outline:3px solid var(--accent-line);outline-offset:-3px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{min-height:44px;padding:0 1em;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--teal);color:var(--on-teal);border-color:var(--teal)}
+.buddybar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--warm);border-radius:18px;padding:18px 22px;margin-bottom:22px}
+.switch{position:relative;display:inline-flex;align-items:center;gap:.7em;min-height:48px;cursor:pointer;font-weight:600}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch i{width:62px;height:34px;border-radius:99px;background:var(--line);position:relative;transition:.2s;flex:none}
+.switch i::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked+i{background:var(--teal)}.switch input:checked+i::after{left:32px}
+.switch input:focus-visible+i{outline:3px solid var(--accent-line);outline-offset:3px}
+</style>
+<section class="view" id="v-humraahi" hidden></section>
+
+<style>
+.circle{display:grid;gap:8px;align-content:start}
+.circle .top{display:flex;gap:12px;align-items:center}
+.ev{display:grid;gap:10px;align-content:start;border-top:8px solid var(--teal)}
+.ev .meta{display:grid;gap:2px;font-size:.95rem}
+.a11y{display:flex;flex-wrap:wrap;gap:6px}
+.going{background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:600}
+</style>
+<section class="view" id="v-circles" hidden></section>
+
+<style>
+.story{display:grid;gap:8px;align-content:start}
+.story blockquote{margin:0;font-size:1.02rem}
+details.guide{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 18px;margin-bottom:12px}
+details.guide summary{min-height:56px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;font-size:1.05rem}
+details.guide ol{margin:0 0 12px;padding-left:1.3em}details.guide li{margin-bottom:6px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.entry{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.micwrap{position:relative}.mic{position:absolute;right:8px;bottom:10px}
+.mic[data-on=true]{background:var(--terra);border-color:var(--terra);color:#2B2118}
+</style>
+<section class="view" id="v-stories" hidden></section>
+
+<style>
+.room{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:14px}
+.tiles{display:grid;gap:12px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media(max-width:600px){.tiles{grid-template-columns:1fr}}
+.tile{position:relative;border-radius:16px;background:#FFFFFF;border:1px solid var(--line);min-height:240px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.tile.me{min-height:160px;background:#FFF8F0}
+.tile .nm{position:absolute;left:12px;bottom:10px;background:var(--soft);color:var(--ink);font-weight:600;padding:2px 10px;border-radius:8px;font-size:.9rem}
+.ring{animation:pulse 1.8s infinite}@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(240,192,79,.45)}}
+.callbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.callbar .btn{background:var(--card);border-color:var(--line-strong);color:var(--ink)}.callbar .end{background:#B42318;border-color:#B42318;color:#fff}
+</style>
+<section class="view" id="v-connect" hidden></section>
+
+<style>
+.chat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);min-height:560px}
+@media(max-width:760px){.chat{grid-template-columns:1fr}.clist{max-height:250px}}
+.clist{border-right:1px solid var(--line);overflow-y:auto;background:var(--bg)}
+.clist h3{font-size:.85rem;color:var(--muted);margin:14px 16px 6px;font-weight:600}
+.citem{display:flex;gap:10px;align-items:center;width:100%;padding:10px 16px;min-height:64px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;border-left:5px solid transparent}
+.citem[aria-current=true]{background:var(--soft);border-left-color:var(--teal)}
+.citem.bot[aria-current=true]{background:var(--warm);border-left-color:var(--terra)}
+.cmain{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.chead{display:flex;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.chead.bot{background:var(--warm)}
+.msgs{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;max-height:480px;min-height:300px}
+.m{max-width:78%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.them{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
+.m.bot{align-self:flex-start;background:var(--warm);border-bottom-left-radius:4px;border:1px dashed var(--accent-line)}
+.m.me{align-self:flex-end;background:var(--teal);color:var(--on-teal);border-bottom-right-radius:4px}
+.m small{display:block;opacity:.75;font-size:.75rem;margin-top:2px}
+.typing{align-self:flex-start;color:var(--muted);font-style:italic;font-size:.9rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 0}
+.chips button{flex:none;min-height:44px;padding:0 .9em;border-radius:99px;border:2px solid var(--teal);background:transparent;color:var(--teal);font-weight:600;cursor:pointer}
+.compose{display:flex;gap:8px;padding:12px 14px}
+.compose input{flex:1}
+.dbadge{display:inline-flex;align-items:center;gap:.3em;padding:.15em .6em;border-radius:8px;background:var(--terra);color:#2B2118;font-size:.78rem;font-weight:700}
+</style>
+<section class="view" id="v-chat" hidden></section>
+
+<style>
+.breath{display:grid;justify-items:center;gap:14px;text-align:center}
+.bbox{width:min(260px,70vw);aspect-ratio:1;border-radius:28px;background:var(--soft);display:grid;place-items:center;position:relative}
+.bdot{width:46%;aspect-ratio:1;border-radius:50%;background:var(--teal);transform:scale(.6);transition:transform 4s ease-in-out;opacity:.9}
+.bbox .lbl{position:absolute;font-size:1.3rem;font-weight:700;color:var(--ink)}
+.bphase{font-size:1.25rem;font-weight:700}
+.affirm{font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.3;font-weight:600;color:var(--teal)}
+.help{display:grid;gap:10px}.help div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.help b{font-size:1.25rem;color:var(--teal)}
+.opt{display:grid;gap:8px;margin-bottom:16px}
+.optrow{display:flex;flex-wrap:wrap;gap:8px}
+.optrow button{min-height:48px;padding:0 1em;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.optrow button[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:var(--on-teal)}
+#privacy{scroll-margin-top:160px;border:3px solid var(--teal)}
+</style>
+<section class="view" id="v-wellbeing" hidden></section>
+</main>
+
+<nav class="bnav" id="bnav" aria-label="Main navigation"></nav>
+<style>
+footer{background:var(--soft);color:var(--ink);border-top:1px solid var(--line);padding:28px 0}footer a{color:var(--teal)}footer b{color:var(--teal)}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(46,34,38,.45)}
+.dlg{padding:clamp(18px,3vw,30px);max-height:88vh;overflow-y:auto}
+.dlg .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{height:8px;flex:1;border-radius:9px;background:var(--line)}.steps i.on{background:var(--teal)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.pick button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;padding:8px}
+.pick button[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:var(--on-teal)}
+#toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(520px,92vw)}
+.toast{background:#2B2118;color:#FDFBF7;padding:14px 18px;border-radius:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;animation:up .25s ease-out}
+.toast::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--terra);flex:none}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.printcard{border:2px dashed var(--ink);border-radius:14px;padding:18px;background:#fff;color:#2B2118}
+@media print{body>*:not(#dlg-print){display:none!important}#dlg-print{position:static;box-shadow:none;max-width:none}#dlg-print .acts,#dlg-print .noprint{display:none}}
+</style>
+<footer>
+  <div class="wrap row" style="justify-content:space-between">
+    <div><b data-i="brand">Humraahi Circle</b> · <span data-i="tagline">Connecting Hearts, Creating Memories</span></div>
+    <div class="small"><span data-i="foot">Profiles, events and chats on this page are sample content. Your choices are saved only in this browser.</span></div>
+  </div>
+</footer>
+
+<dialog id="dlg-onb" aria-labelledby="onb-h"><div class="dlg" id="onb"></div></dialog>
+<dialog id="dlg-rsvp" aria-labelledby="rsvp-h"><form class="dlg" id="rsvp-form"></form></dialog>
+<dialog id="dlg-buddy" aria-labelledby="buddy-h"><form class="dlg" id="buddy-form"></form></dialog>
+<dialog id="dlg-print" aria-labelledby="print-h"><div class="dlg" id="print-body"></div></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ---------- Icons ---------- */
+const P={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',people:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6 0 4.5 1.8 4.5 4.5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',book:'<path d="M4 5a2 2 0 012-2h13v15H6a2 2 0 00-2 2z"/><path d="M4 5v15a2 2 0 002 2h13"/>',video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',spk:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/>',wa:'<path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1z"/><path d="M9 9c0 3 2 5 5 6l1-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/>',print:'<path d="M7 8V3h10v5"/><path d="M7 17H4V9h16v8h-3"/><rect x="7" y="13" width="10" height="8"/>',check:'<path d="M5 12l5 5 9-10"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>',send:'<path d="M3 11l18-8-8 18-2-8z"/>',plus:'<path d="M12 5v14M5 12h14"/>',hand:'<path d="M7 12V6a1.5 1.5 0 013 0v5M10 11V4.5a1.5 1.5 0 013 0V11M13 11V5.5a1.5 1.5 0 013 0V12M16 12V8.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7c-3 0-4.5-1.5-6-4l-2-3.5a1.5 1.5 0 012.5-1.6L7 14"/>',bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h0M15 13h0M9 16h6"/><circle cx="12" cy="3.5" r="1"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l8-8"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pin:'<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',play:'<path d="M7 4.5l12 7.5-12 7.5z"/>',pause:'<path d="M8 5v14M16 5v14"/>',rec:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/>',lift:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9.5l3-3 3 3M9 14.5l3 3 3-3"/>',chair:'<path d="M7 3v9h10V3M5 12h14M7 12v9M17 12v9"/>',shade:'<path d="M3 12a9 7 0 0118 0z"/><path d="M12 12v9"/>',wc:'<circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><path d="M8 8v12M16 8l-3 8h6zM16 16v4"/>',mute:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M4 4l16 16"/>',cam:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3M3 3l18 18"/>'};
+const I=(n,a='')=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${a}>${P[n]||''}</svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- Translations ---------- */
+const T={en:{brand:'Humraahi Circle',tagline:'Connecting Hearts, Creating Memories',nav_home:'Home',nav_humraahi:'Find Humraahi',nav_circles:'Circles & Events',nav_stories:'Stories & Learning',nav_connect:'Virtual Connect',nav_chat:'Humraahi Chat',nav_wellbeing:'Well-being',prefs:'Preferences',privacy:'Privacy',
+good_morning:'Good morning',good_afternoon:'Good afternoon',good_evening:'Good evening',home_sub:'Take things at your own pace. Here is what is happening around you today.',todays_tea:"Today's Tea-Time Circle",mood_q:'How are you feeling today?',mood_saved:'Thank you for sharing. Your check-in is saved.',quick:'Where would you like to go?',
+great:'Very good',good:'Good',okay:'Okay',low:'A bit low',tired:'Tired',
+q_humraahi:'Meet fellow seniors who share your interests',q_circles:'Join groups and local outings',q_stories:'Read, listen and share life stories',q_connect:'Video and voice calls from home',q_chat:'Messages with friends and Humraahi Bot',q_wellbeing:'Breathing, comfort and helplines',
+rsvp:"I'd like to attend",change_rsvp:'Change my RSVP',cancel_rsvp:'Cancel RSVP',going:"You're attending",connect_btn:'Connect as Humraahi',message:'Send a message',connected:'Connected',request_buddy:'Request a Companion Buddy',buddy_on:'Companion Buddy requested',verified:'Verified Student Volunteer',all:'All',
+h_humraahi:'Find Your Humraahi',sub_humraahi:'A humraahi is a fellow traveller. Browse at your own pace; nobody is contacted until you choose to connect.',buddy_bar:'Prefer not to go to events alone? A verified volunteer can accompany you.',
+h_circles:'Friendship Circles',sub_circles:'Online groups that meet on video or in chat. Join or leave any time.',h_events:'Events near you',sub_events:'Neighbourhood gatherings with accessibility details listed up front.',join:'Join circle',leave:'Leave circle',joined:'You are a member',
+save_wa:'Save to WhatsApp',print:'Print event details',need_buddy:'Need a Companion Buddy?',need_assist:'Need transport or seating help?',your_name:'Your name',notes:'Anything we should know? (optional)',confirm:'Confirm RSVP',
+h_stories:'Share Your Story',sub_stories:'Life stories from our community. Press Listen to hear any story read aloud.',listen:'Listen',stop:'Stop',publish:'Publish my story',speak:'Speak to type',stop_speak:'Stop listening',story_title:'Title of your story',story_body:'Your story',write_story:'Write your own story',
+h_learn:'Learn Something New',sub_learn:'Simple, step-by-step guides. Open one, read slowly, or press Listen.',book_buddy:'Book a Student Tech Buddy',volunteer:'Volunteer to Teach a Life Skill',topic:'What would you like help with?',pref_time:'Preferred time',skill:'Skill you can teach',book:'Book a session',offer:'Offer to teach',
+h_connect:'Virtual Connect',sub_connect:'Talk face to face without travelling. This call room is a practice simulation.',call_with:'Who would you like to call?',start_video:'Start video call',start_voice:'Start voice call',end_call:'End call',schedule:'Schedule a weekly check-in call',day:'Day',time:'Time',with:'With',save:'Save',remove:'Remove',wa_continue:'Continue on WhatsApp',wa_sub:'Prefer the app you already know? Open a WhatsApp chat with a ready message.',
+h_chat:'Humraahi Chat',friends:'Friends',bot:'Humraahi Bot',digital:'Digital Companion',type_msg:'Type a message…',send:'Send',no_friends:'No friends yet. Connect with someone in Find Humraahi.',bot_note:'Humraahi Bot is a computer program, not a person. For real conversation, chat with your friends.',
+h_care:'Emotional Support Corner',sub_care:'A quiet place for a few calm minutes. Nothing here is urgent.',breathe:'Box breathing',start:'Start',pause:'Pause',affirm:"Today's thought",another:'Another thought',helplines:'Support you can call',
+in:'Breathe in',hold:'Hold',out:'Breathe out',
+h_privacy:'Privacy & Trust Controls',see_profile:'Who can see my profile',contact_me:'Who can contact me',friends_only:'Friends only',neighbourhood:'Neighbourhood only',everyone:'Everyone',show_city:'Show my neighbourhood on my profile',show_online:'Show when I am online',
+ob1:'What brings you joy?',ob2:'How do you prefer to connect?',ob3:'Would you like a buddy for events?',online:'Online',nearby:'Nearby',both:'Both',yes:'Yes, please',maybe:'Maybe later',solo:'I prefer going solo',skip:'Skip for now',next:'Next',back:'Back',done:'Save my choices',close:'Close',cancel:'Cancel',match:'Matches your interests',step:'Step',of:'of',ob_intro:'Three gentle questions so we can show you what you will enjoy. You can change these any time.',
+foot:'Profiles, events and chats on this page are sample content. Your choices are saved only in this browser.',
+tea:'Morning tea',news:'Newspapers',music:'Music',garden:'Gardening',story:'Storytelling',tech:'Tech learning',prayer:'Prayer',books:'Books',food:'Food'},
+hi:{brand:'हमराही सर्कल',tagline:'दिलों को जोड़ें, यादें बनाएँ',nav_home:'होम',nav_humraahi:'हमराही खोजें',nav_circles:'मंडलियाँ और कार्यक्रम',nav_stories:'कहानियाँ और सीखना',nav_connect:'वर्चुअल मुलाक़ात',nav_chat:'हमराही चैट',nav_wellbeing:'सुकून कोना',prefs:'मेरी पसंद',privacy:'गोपनीयता',
+good_morning:'सुप्रभात',good_afternoon:'नमस्कार',good_evening:'शुभ संध्या',home_sub:'अपनी गति से चलिए। आज आपके आस-पास यह सब हो रहा है।',todays_tea:'आज की चाय मंडली',mood_q:'आज आप कैसा महसूस कर रहे हैं?',mood_saved:'बताने के लिए धन्यवाद। आपका हालचाल सहेज लिया गया है।',quick:'आप कहाँ जाना चाहेंगे?',
+great:'बहुत अच्छा',good:'अच्छा',okay:'ठीक-ठाक',low:'थोड़ा उदास',tired:'थका हुआ',
+q_humraahi:'समान रुचि वाले साथियों से मिलें',q_circles:'मंडलियों और स्थानीय कार्यक्रमों से जुड़ें',q_stories:'जीवन की कहानियाँ पढ़ें, सुनें, सुनाएँ',q_connect:'घर बैठे वीडियो और वॉइस कॉल',q_chat:'मित्रों और हमराही बॉट से बातें',q_wellbeing:'साँस, सुकून और सहायता नंबर',
+rsvp:'मैं शामिल होना चाहूँगा/चाहूँगी',change_rsvp:'पुष्टि बदलें',cancel_rsvp:'पुष्टि रद्द करें',going:'आप शामिल हो रहे हैं',connect_btn:'हमराही बनें',message:'संदेश भेजें',connected:'जुड़े हुए',request_buddy:'साथी बडी का अनुरोध करें',buddy_on:'साथी बडी का अनुरोध भेजा गया',verified:'सत्यापित छात्र स्वयंसेवक',all:'सभी',
+h_humraahi:'अपना हमराही खोजें',sub_humraahi:'हमराही यानी सफ़र का साथी। आराम से देखिए; जब तक आप न चाहें, किसी से संपर्क नहीं होगा।',buddy_bar:'कार्यक्रमों में अकेले नहीं जाना चाहते? एक सत्यापित स्वयंसेवक आपके साथ चल सकता है।',
+h_circles:'मित्र मंडलियाँ',sub_circles:'ऑनलाइन समूह जो वीडियो या चैट पर मिलते हैं। कभी भी जुड़ें या छोड़ें।',h_events:'आस-पास के कार्यक्रम',sub_events:'मोहल्ले के कार्यक्रम, सुगमता की जानकारी के साथ।',join:'मंडली से जुड़ें',leave:'मंडली छोड़ें',joined:'आप सदस्य हैं',
+save_wa:'WhatsApp पर सहेजें',print:'विवरण प्रिंट करें',need_buddy:'साथी बडी चाहिए?',need_assist:'आने-जाने या बैठने में मदद चाहिए?',your_name:'आपका नाम',notes:'कुछ और बताना चाहें? (वैकल्पिक)',confirm:'पुष्टि करें',
+h_stories:'अपनी कहानी सुनाएँ',sub_stories:'हमारे समुदाय की जीवन कहानियाँ। कोई भी कहानी सुनने के लिए "सुनें" दबाएँ।',listen:'सुनें',stop:'रोकें',publish:'कहानी प्रकाशित करें',speak:'बोलकर लिखें',stop_speak:'सुनना बंद करें',story_title:'कहानी का शीर्षक',story_body:'आपकी कहानी',write_story:'अपनी कहानी लिखें',
+h_learn:'कुछ नया सीखें',sub_learn:'आसान, क़दम-दर-क़दम मार्गदर्शिकाएँ। धीरे पढ़ें या "सुनें" दबाएँ।',book_buddy:'छात्र टेक बडी बुक करें',volunteer:'जीवन का हुनर सिखाएँ',topic:'किस चीज़ में मदद चाहिए?',pref_time:'सुविधाजनक समय',skill:'आप क्या सिखा सकते हैं',book:'सत्र बुक करें',offer:'सिखाने की पेशकश करें',
+h_connect:'वर्चुअल मुलाक़ात',sub_connect:'बिना कहीं जाए आमने-सामने बात करें। यह कॉल रूम अभ्यास के लिए है।',call_with:'आप किसे कॉल करना चाहेंगे?',start_video:'वीडियो कॉल शुरू करें',start_voice:'वॉइस कॉल शुरू करें',end_call:'कॉल समाप्त करें',schedule:'साप्ताहिक हालचाल कॉल तय करें',day:'दिन',time:'समय',with:'किसके साथ',save:'सहेजें',remove:'हटाएँ',wa_continue:'WhatsApp पर जारी रखें',wa_sub:'जाना-पहचाना ऐप पसंद है? तैयार संदेश के साथ WhatsApp खोलें।',
+h_chat:'हमराही चैट',friends:'मित्र',bot:'हमराही बॉट',digital:'डिजिटल साथी',type_msg:'संदेश लिखें…',send:'भेजें',no_friends:'अभी कोई मित्र नहीं। "हमराही खोजें" में किसी से जुड़ें।',bot_note:'हमराही बॉट एक कंप्यूटर प्रोग्राम है, इंसान नहीं। असली बातचीत के लिए अपने मित्रों से चैट करें।',
+h_care:'भावनात्मक सहारा',sub_care:'कुछ शांत पलों के लिए एक सुकून भरी जगह। यहाँ कुछ भी जल्दी का नहीं।',breathe:'बॉक्स ब्रीदिंग',start:'शुरू करें',pause:'रोकें',affirm:'आज का विचार',another:'एक और विचार',helplines:'सहायता नंबर',
+in:'साँस लें',hold:'रोकें',out:'साँस छोड़ें',
+h_privacy:'गोपनीयता और भरोसा',see_profile:'मेरी प्रोफ़ाइल कौन देख सकता है',contact_me:'मुझसे कौन संपर्क कर सकता है',friends_only:'केवल मित्र',neighbourhood:'केवल मोहल्ला',everyone:'सभी लोग',show_city:'प्रोफ़ाइल पर मेरा मोहल्ला दिखाएँ',show_online:'दिखाएँ जब मैं ऑनलाइन हूँ',
+ob1:'आपको किस चीज़ से ख़ुशी मिलती है?',ob2:'आप कैसे जुड़ना पसंद करते हैं?',ob3:'क्या कार्यक्रमों के लिए आपको कोई साथी चाहिए?',online:'ऑनलाइन',nearby:'आस-पास',both:'दोनों',yes:'हाँ, ज़रूर',maybe:'शायद बाद में',solo:'मैं अकेले जाना पसंद करता/करती हूँ',skip:'अभी छोड़ें',next:'आगे',back:'पीछे',done:'मेरी पसंद सहेजें',close:'बंद करें',cancel:'रद्द करें',match:'आपकी रुचि से मेल',step:'चरण',of:'में से',ob_intro:'तीन छोटे सवाल, ताकि हम आपको वही दिखाएँ जो आपको अच्छा लगे। आप इन्हें कभी भी बदल सकते हैं।',
+foot:'इस पेज की प्रोफ़ाइल, कार्यक्रम और चैट नमूना सामग्री हैं। आपकी पसंद केवल इसी ब्राउज़र में सहेजी जाती है।',
+tea:'सुबह की चाय',news:'अख़बार',music:'संगीत',garden:'बाग़बानी',story:'किस्सागोई',tech:'तकनीक सीखना',prayer:'प्रार्थना',books:'किताबें',food:'खाना'}};
+let S;
+Object.assign(T.en,{bn_home:'Home',bn_humraahi:'Friends',bn_circles:'Events',bn_stories:'Stories',bn_connect:'Calls',bn_chat:'Chat',bn_wellbeing:'Care',
+greet_m:'Good morning! Would you like to say hello to your Tea Circle today?',greet_a:'Good afternoon! Your Tea Circle meets at 4:30 PM, whenever you feel like joining.',greet_e:'Good evening! Would you like to tell your Tea Circle how your day went?',say_hello:'Say hello',greeted:'You said hello to your Tea Circle today.',
+prompts_h:'Morning Tea & News Prompt',prompts_sub:'Three gentle conversation starters for today. Share one if you feel like it.',p_news:'Good news',p_memory:'Memory prompt',p_qotd:'Question of the Day',share_chat:'Share to Tea Circle',shared:'Shared today',
+weekly:'Large Print Weekly Summary',share_trusted:'Share RSVP with Trusted Contact',trusted_h:'Trusted contact (optional)',trusted_name:'Name',trusted_phone:'WhatsApp number',
+teach_share:'Teach & Share',rec_vn:'Record voice note',stop_rec:'Stop recording',send_vn:'Send voice note',discard:'Discard',voice_note:'Voice note',comfort:'Comfort',
+talk_mode:'Talk',scam_mode:'Scam-Check Helper',scam_ph:'Paste or type the message, link or UPI request…',check:'Check',group:'Tea Circle (group)',circles_list:'Circles',
+scam_intro:'Paste or type a message, link or UPI request you are unsure about. I will look for common warning signs and explain in plain words. I cannot be 100% sure, so when in doubt: do not click, do not pay, and ask someone you trust.'});
+Object.assign(T.hi,{bn_home:'होम',bn_humraahi:'हमराही',bn_circles:'इवेंट',bn_stories:'कहानी',bn_connect:'कॉल',bn_chat:'चैट',bn_wellbeing:'सुकून',
+greet_m:'सुप्रभात! क्या आज आप अपनी चाय मंडली को नमस्ते कहना चाहेंगे?',greet_a:'नमस्कार! आपकी चाय मंडली शाम 4:30 बजे मिलती है, जब मन हो तब जुड़िए।',greet_e:'शुभ संध्या! क्या आप अपनी चाय मंडली को बताना चाहेंगे कि आपका दिन कैसा रहा?',say_hello:'नमस्ते कहें',greeted:'आपने आज अपनी चाय मंडली को नमस्ते कहा।',
+prompts_h:'सुबह की चाय और ख़बरें',prompts_sub:'आज बातचीत शुरू करने के तीन हल्के-फुल्के सुझाव। मन हो तो साझा करें।',p_news:'अच्छी ख़बर',p_memory:'यादों का सवाल',p_qotd:'आज का सवाल',share_chat:'चाय मंडली में साझा करें',shared:'आज साझा किया',
+weekly:'बड़े अक्षरों में साप्ताहिक सारांश',share_trusted:'भरोसेमंद व्यक्ति को बताएँ',trusted_h:'भरोसेमंद व्यक्ति (वैकल्पिक)',trusted_name:'नाम',trusted_phone:'WhatsApp नंबर',
+teach_share:'सिखाएँ और बाँटें',rec_vn:'वॉइस नोट रिकॉर्ड करें',stop_rec:'रिकॉर्डिंग रोकें',send_vn:'वॉइस नोट भेजें',discard:'हटाएँ',voice_note:'वॉइस नोट',comfort:'सुविधाएँ',
+talk_mode:'बातचीत',scam_mode:'धोखाधड़ी जाँच सहायक',scam_ph:'संदेश, लिंक या UPI अनुरोध यहाँ चिपकाएँ या लिखें…',check:'जाँचें',group:'चाय मंडली (समूह)',circles_list:'मंडलियाँ',
+scam_intro:'जिस संदेश, लिंक या UPI अनुरोध पर शक हो, उसे यहाँ चिपकाएँ या लिखें। मैं आम चेतावनी संकेत देखकर आसान शब्दों में समझाऊँगा। मैं 100% पक्का नहीं कह सकता, इसलिए शक हो तो: क्लिक न करें, पैसे न भेजें, और किसी भरोसेमंद व्यक्ति से पूछें।'});
+const L=(en,hi)=>S.lang==='hi'?hi:en;
+const t=k=>(T[S.lang]&&T[S.lang][k])||T.en[k]||k;
+
+/* ---------- Sample data ---------- */
+const INT=['tea','news','music','garden','story','tech','prayer','books','food'];
+const COLORS=['#F4C7A8','#BFE0DA','#F7DFA0','#D8CCEB','#F2B8A8','#C9E3B5','#F5D0C5','#BCD7EE','#E9D3A8'];
+const PEOPLE=[
+{id:'kamala',name:'Kamala Iyer',age:68,place:'Mylapore, Chennai',int:['tea','music','prayer'],bio:'Retired music teacher. Morning filter coffee, evening Carnatic concerts on the radio.',pool:['Ah, that sounds lovely!','I just finished my evening prayers. How was your day?','Shall I share the raga I was listening to?']},
+{id:'harbhajan',name:'Harbhajan Singh',age:72,place:'Lajpat Nagar, Delhi',int:['news','garden','tea'],bio:'Ex-Railways. Reads three newspapers before breakfast and grows the best marigolds on the street.',pool:['Ha! Did you see the headline today?','My tomatoes are finally turning red.','Bilkul, let us plan it.']},
+{id:'meena',name:'Meena Deshpande',age:65,place:'Kothrud, Pune',int:['story','books','food'],bio:'Former librarian. Loves Marathi novels and collecting family recipes.',pool:['That reminds me of a story my aaji told me…','I tried a new recipe today, puran poli!','Let me know what you are reading these days.']},
+{id:'abdul',name:'Abdul Rahim',age:70,place:'Charminar, Hyderabad',int:['music','tea','story'],bio:'Ghazal lover and gentle storyteller. Irani chai is non-negotiable.',pool:['Wah! Very well said.','Irani chai and Osmania biscuits, my evening ritual.','I will tell you about old Hyderabad someday.']},
+{id:'shanta',name:'Shanta Ghosh',age:74,place:'Salt Lake, Kolkata',int:['books','story','music'],bio:'Taught English literature for 35 years. Rabindra Sangeet every Sunday.',pool:['How nice to hear from you.','I am re-reading Gitanjali this week.','Let us talk properly over the weekend.']},
+{id:'joseph',name:"Joseph D'Souza",age:69,place:'Bandra, Mumbai',int:['garden','music','food'],bio:'Retired chef. Balcony garden, old Konkani songs and sharing sorpotel with neighbours.',pool:['Haha, good one!','I made extra food today, wish you were nearby.','My hibiscus bloomed this morning.']},
+{id:'ananya',name:'Ananya Rao',age:21,place:'Student, Bengaluru',int:['tech','books'],vol:'Tech Buddy',bio:'Computer science student. Happy to help with phones, video calls and UPI safety.',pool:['Happy to help, Aunty/Uncle!','We can practise step by step, no hurry.','Send me a message whenever you are stuck.']},
+{id:'rohan',name:'Rohan Mehta',age:23,place:'Volunteer, Delhi',int:['news','music'],vol:'Companion Volunteer',bio:'Accompanies seniors to events and appointments. Loves old Hindi film songs.',pool:['Of course, I can come along.','I will reach 15 minutes early.','Shall I arrange an auto as well?']},
+{id:'priya',name:'Priya Nair',age:20,place:'Student, Kochi',int:['tech','garden','food'],vol:'Tech Buddy',bio:'Nursing student. Patient teacher for WhatsApp, photos and online safety.',pool:['Namaste! How can I help today?','That is a very good question.','Let us try it together on a video call.']}];
+const SEED={kamala:[['them','Namaste! Thank you for connecting. Do you also like morning coffee?'],['me','Namaste Kamala ji! Tea for me, but I never say no to coffee.'],['them','Then we must meet at the tea circle this evening. 😊']],harbhajan:[['them','Sat Sri Akal! Saw your profile. You also read the newspaper daily?']],meena:[['them','Hello! I would love to hear your stories sometime.']],abdul:[['them','Adaab! Shall we talk about old songs?']],shanta:[['them','Nomoskar! Lovely to connect.']],joseph:[['them','Hello there! Do you garden too?']],ananya:[['them','Hi! I am Ananya, a student tech buddy. Ask me anything about your phone.']],rohan:[['them','Hello! I am Rohan. If you need company for an event, just tell me.']],priya:[['them','Namaste! I am Priya. Happy to help with WhatsApp or photos.']]};
+const CIRCLES=[{id:'music',int:'music',name:'Purane Geet — Music Circle',hi:'पुराने गीत — संगीत मंडली',when:'Tuesdays, 6 PM · video',members:42,desc:'Share old film songs, bhajans and ghazals. Sing along or just listen.'},{id:'books',int:'books',name:'Pustak Mandali — Books',hi:'पुस्तक मंडली',when:'Saturdays, 11 AM · video',members:28,desc:'One short story or chapter a week, read aloud and discussed gently.'},{id:'garden',int:'garden',name:'Balcony Gardeners',hi:'बालकनी बाग़बान',when:'Any time · chat',members:57,desc:'Photos of blooms, seed swaps and tips for pots and terraces.'},{id:'food',int:'food',name:'Ghar Ka Khana — Recipes',hi:'घर का खाना',when:'Sundays, 4 PM · video',members:63,desc:'Family recipes, regional dishes and festive sweets.'},{id:'story',int:'story',name:'Kissa Corner — Storytelling',hi:'किस्सा कॉर्नर',when:'Thursdays, 5 PM · video',members:35,desc:'Memories from school days, first jobs and long train journeys.'},{id:'news',int:'news',name:'Morning News & Tea',hi:'सुबह की ख़बरें और चाय',when:'Daily, 8 AM · video',members:81,desc:'Talk over the day\'s headlines with a cup of chai. Polite and friendly.'}];
+const today=new Date();const addD=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+const EVENTS=[{id:'tea',d:0,time:'4:30 PM – 6:00 PM',name:'Neighbourhood Tea-Time Circle',hi:'मोहल्ले की चाय मंडली',place:'Community Park Pavilion, Sector 9',mode:'nearby',int:['tea','news'],a11y:['Step-Free Venue','Comfortable Seating','Transport Help Available'],desc:'Chai, biscuits and easy conversation under the neem tree. Volunteers serve; you just relax.'},
+{id:'phone',d:2,time:'11:00 AM – 12:30 PM',name:'Grandparents & Students: Smartphone Morning',hi:'दादा-दादी और छात्र: स्मार्टफ़ोन सुबह',place:'Public Library Hall, Ground Floor',mode:'nearby',int:['tech'],a11y:['Step-Free Venue','Comfortable Seating','Large-Print Handouts'],desc:'One student per senior. Learn video calls, photos and spotting scam messages.'},
+{id:'bhajan',d:3,time:'6:00 PM – 7:30 PM',name:'Evening Bhajan & Ghazal Sandhya',hi:'भजन और ग़ज़ल संध्या',place:'Shanti Community Hall',mode:'nearby',int:['music','prayer'],a11y:['Comfortable Seating','Hearing Loop','Transport Help Available'],desc:'Live harmonium and tabla. Sing along or simply listen.'},
+{id:'walk',d:5,time:'8:00 AM – 10:00 AM',name:'Heritage Walk & Breakfast',hi:'विरासत सैर और नाश्ता',place:'Old Town Gate (meeting point)',mode:'nearby',int:['story','food'],a11y:['Short Distances','Rest Stops','Transport Help Available'],desc:'A slow 1 km walk with a local historian, ending with poha and chai.'},
+{id:'online',d:1,time:'5:00 PM – 6:00 PM',name:'Online Storytelling Hour',hi:'ऑनलाइन किस्सा घंटा',place:'Video call (link sent after RSVP)',mode:'online',int:['story','books'],a11y:['Join From Home','Captions On','Phone Dial-in'],desc:'Three members share a memory each. Cameras optional.'}];
+const STORIES=[{id:'s1',name:'Shanta Ghosh',title:'The letter that took 40 years',body:'In 1983 I wrote a letter to my school friend Rupa and never posted it. Last year my granddaughter found it in an old Gitanjali. We tracked Rupa down on WhatsApp. She cried, I cried, and now we talk every Sunday evening. It is never too late to post the letter.'},
+{id:'s2',name:'Harbhajan Singh',title:'Marigolds for the whole street',body:'After I retired, the days felt long. I started with four marigold pots. Neighbours\' children began helping me water them. Now every Diwali, the whole street gets garlands from our little balcony nursery. Gardening gave me friends I did not know I needed.'},
+{id:'s3',name:'Meena Deshpande',title:'Learning video calls at 64',body:'I was scared of pressing the wrong button. A student volunteer sat with me three Saturdays in a row. Now I read bedtime stories to my grandson in Toronto every night. My hands still shake a little, but my heart does not.'}];
+const GUIDES=[{id:'g1',title:'Make a WhatsApp video call',steps:['Open WhatsApp and tap the chat of the person you want to call.','At the top right, tap the small video camera symbol.','Hold the phone at arm\'s length so your face is visible.','To end the call, tap the red button with a phone symbol.','Tip: sit near a window. Daylight on your face helps them see you clearly.']},
+{id:'g2',title:'Stay safe with UPI payments',steps:['Your UPI PIN is only needed to SEND money. You never need it to receive money.','Never share your UPI PIN or the OTP with anyone, even if they say they are from the bank.','Before paying, check that the name shown on screen matches the person you intend to pay.','Do not scan a QR code sent by a stranger to "receive" money. Scanning is for paying.','If something goes wrong, call the national cyber-crime helpline 1930 straight away.']},
+{id:'g3',title:'Spot and avoid online scams',steps:['Be careful of messages that create panic: "Your account will be blocked today".','Banks and police never ask for OTPs, PINs or passwords on calls or messages.','Do not click links in unexpected SMS or WhatsApp messages; open the official app instead.','"Digital arrest" calls are always fake. Hang up and tell a family member.','When unsure, pause. Ask a family member or your tech buddy before acting.']},
+{id:'g4',title:'Make text bigger on your phone',steps:['Open Settings on your phone.','Go to Display (on some phones: Accessibility).','Tap Font size and move the slider to the right.','Also try Display size or Zoom to make buttons larger.']}];
+const AFFIRM=['Your experience is a gift that others are grateful to receive.','It is perfectly fine to rest. Slow days are good days too.','You are allowed to make new friends at any age.','Every small conversation is a thread that connects us.','Your stories matter, and someone wants to hear them today.','You have weathered many seasons. This one is yours to enjoy.','Kindness you give returns in ways you do not expect.'];
+
+SEED.tea=[['them','Good morning, everyone! Chai is ready on my side.','kamala'],['them','Namaste! Reading the newspaper with my cup of chai.','harbhajan'],['them','Adaab! See you all at 4:30 in the park.','abdul']];
+const TEA_M=['kamala','harbhajan','abdul'];
+const COMFORT={tea:['Washroom Nearby','Shaded Outdoor Area','Chair Seating'],phone:['Ground Floor / Lift','Washroom Nearby','Chair Seating'],bhajan:['Chair Seating','Washroom Nearby','Ground Floor / Lift'],walk:['Shaded Outdoor Area','Washroom Nearby']};
+EVENTS.forEach(e=>e.comfort=COMFORT[e.id]||[]);
+const COMF_HI={'Washroom Nearby':'पास में शौचालय','Ground Floor / Lift':'भूतल / लिफ़्ट','Chair Seating':'कुर्सी पर बैठक','Shaded Outdoor Area':'छायादार खुली जगह'};
+const COMF_IC={'Washroom Nearby':'wc','Ground Floor / Lift':'lift','Chair Seating':'chair','Shaded Outdoor Area':'shade'};
+const TEACH={kamala:['Music Guide'],harbhajan:['Gardening Mentor','History Buff'],meena:['Great Storyteller','Cooking Expert'],abdul:['Great Storyteller','History Buff'],shanta:['Book Club Host','Great Storyteller'],joseph:['Cooking Expert','Gardening Mentor'],ananya:['Tech Teacher'],rohan:['Event Companion'],priya:['Tech Teacher','Gardening Mentor']};
+const TEACH_HI={'Music Guide':'संगीत मार्गदर्शक','Gardening Mentor':'बाग़बानी गुरु','History Buff':'इतिहास प्रेमी','Great Storyteller':'बेहतरीन किस्सागो','Cooking Expert':'पाक कला विशेषज्ञ','Book Club Host':'पुस्तक मंडली संचालक','Tech Teacher':'टेक शिक्षक','Event Companion':'कार्यक्रम साथी'};
+const BUDDIES=['Rohan Mehta','Ananya Rao','Priya Nair'];
+const NEWS=['Neighbourhood library opens a large-print reading corner for seniors','Students teach 200 grandparents to make video calls this month','A 78-year-old grows 40 kinds of vegetables on her terrace garden','Local park adds new benches and a shaded walking path','Retired teachers start free evening classes for children nearby','Community kitchen volunteers serve hot lunch to 500 people on Sunday','City buses add more priority seats and low-floor buses on busy routes'];
+const MEMORY=['What was the first film you saw in a cinema hall?','Which song reminds you of a wedding or family celebration?','What did your mother or grandmother cook that you still miss?','Describe the house or street you grew up on.','What was your first job, and what did you earn?','Which festival from your childhood do you remember most?','Who was your favourite teacher, and why?'];
+const QOTD=['Chai or coffee, and how do you take it?','If you could visit one place again, where would it be?','What small thing made you smile this week?','Which old proverb do you still live by?','Morning walk or evening walk?','What skill would you love to learn this year?','Which radio programme did your family listen to together?'];
+const dayIdx=()=>Math.abs(Math.floor((new Date(today.getFullYear(),today.getMonth(),today.getDate())-new Date(2026,0,1))/864e5));
+const SCAM_EX=['Dear customer, your SBI KYC expires today. Update at bit.ly/kyc-upd or your account will be blocked.','Congratulations! You have won Rs 25,00,000 in the KBC lucky draw. Share the OTP to claim your prize.','Ramesh has sent you a collect request of Rs 4,999. Enter your UPI PIN to receive money.','Hi Ma, I lost my phone, this is my new number. Please send Rs 15,000 urgently.','Hello! Tea at the park at 4:30 today?'];
+const SCAM_RULES=[
+[/\b(otp|one[- ]?time password|pin|mpin|cvv|password)\b|ओटीपी|पिन/i,4,'It asks for an OTP, PIN, CVV or password. Banks and genuine companies never ask for these.'],
+[/kyc|(account|sim|card|wallet).{0,25}(block|suspend|clos|deactivat|freez)|(block|suspend|deactivat|freez).{0,25}(account|sim|card)|खाता बंद|ब्लॉक/i,3,'It says your account, SIM or KYC will be blocked. This is a common panic trick.'],
+[/urgent|immediately|within \d+ ?(hours?|hrs?|minutes?|mins?)|today only|last chance|act now|right now|asap|turant|तुरंत|जल्दी/i,2,'It pushes you to act urgently. Scammers rush people so they do not stop to check.'],
+[/lottery|you (have )?won|winner|prize|lucky draw|jackpot|\bkbc\b|free gift|इनाम|लॉटरी/i,3,'It promises a prize, lottery or gift you did not enter for.'],
+[/collect request|request(ed)? money|to receive (the )?(money|amount|payment)|receive money|scan (this |the )?qr|पैसे पाने/i,4,'It is a UPI collect request, or asks you to scan or enter a PIN to "receive" money. You never need your PIN to receive money.'],
+[/bit\.ly|tinyurl|goo\.gl|cutt\.ly|rb\.gy|is\.gd|t\.ly|\.(xyz|top|click|icu|buzz|live|info)\b/i,3,'It has a shortened or unusual link that hides where it really goes.'],
+[/https?:\/\/|www\.|\.(com|in|net|org)\b/i,1,'It contains a link. Open the official app or website yourself instead of tapping links in messages.'],
+[/digital arrest|\bcbi\b|customs|narcotics|police case|arrest warrant|money laundering|courier.{0,30}(drugs|illegal|seized)|गिरफ्तार/i,4,'It mentions police, CBI, customs or "digital arrest". Real officials never threaten arrest over a call or message.'],
+[/(electricity|bijli|power|light).{0,30}(disconnect|cut|discontinu)|(disconnect|cut).{0,30}(electricity|bijli|power)|बिजली/i,3,'It threatens to cut your electricity. Electricity boards do not send such messages from personal numbers.'],
+[/anydesk|teamviewer|quick ?support|rustdesk|screen ?shar/i,4,'It asks you to install a screen-sharing app. That would let a stranger control your phone.'],
+[/work from home|part[- ]time job|earn (rs\.?|₹)?\s?[\d,]+.{0,20}(daily|per day|a day)|like (youtube )?videos|daily task|telegram task/i,2,'It offers easy money for simple tasks. These "jobs" usually end with you paying money.'],
+[/gift card|google play (card|code)|amazon pay (card|voucher)|crypto|bitcoin|usdt/i,3,'It asks for payment by gift card or crypto. Genuine businesses do not ask for this.'],
+[/refund|reversal|sent (it )?by mistake|wrong(ly)? (sent|transferred)|galti se|गलती से/i,2,'It talks about a refund or money "sent by mistake". Scammers use this to make you send money back.'],
+[/new number|lost my phone|changed my number|this is my new|phone (is )?broken/i,3,'Someone claims to be family or a friend using a new number. Call them on their old number to check.'],
+[/(₹|rs\.?|inr)\s?[\d,]+/i,1,'It mentions a money amount. Check your bank app directly rather than trusting the message.'],
+[/dear (customer|user|sir\/madam|beneficiary)/i,1,'It uses a generic greeting like "Dear customer" instead of your name.'],
+[/aadhaa?r|pan card|bank details|account number|card details|आधार/i,2,'It asks for Aadhaar, PAN or bank details. Share these only in person or in official apps you opened yourself.']];
+
+/* ---------- State ---------- */
+const DEF={v:1,lang:'en',fs:'m',onb:false,prefs:{int:[],mode:'both',buddy:'maybe'},privacy:{see:'friends',contact:'friends',city:true,online:true},mood:null,stories:[],circles:['news'],rsvps:{},friends:['kamala'],chats:{},bot:[],buddyReq:null,calls:[],tech:[{who:'Sarla Ji',what:'Sending photos to family',when:'Saturday morning'}],teach:[{who:'Ramesh Uncle',what:'Basic accounts and budgeting'},{who:'Lata Aunty',what:'Pickle and papad making'}],affIdx:null,greetDone:null,greetSaid:null,promptShares:{},rsvpShares:{},trusted:{name:'',phone:''},botMode:'talk',scam:[],vnDraft:{story:null,chat:null}};
+const KEY='saath-connect-v1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{stripAudio();localStorage.setItem(KEY,JSON.stringify(S))}catch(e2){}}};
+function stripAudio(){const f=n=>{if(n&&n.data){delete n.data;n.big=true}};S.stories.forEach(x=>f(x.vn));Object.values(S.chats).forEach(a=>a.forEach(m=>f(m.vn)));f(S.vnDraft.story);f(S.vnDraft.chat)}
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return {...structuredClone(DEF),...s}}catch(e){}return structuredClone(DEF)};
+const person=id=>PEOPLE.find(p=>p.id===id);
+const fmtD=d=>d.toLocaleDateString(S.lang==='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'long'});
+const now=()=>new Date().toLocaleTimeString(S.lang==='hi'?'hi-IN':'en-IN',{hour:'numeric',minute:'2-digit'});
+const av=(p,cls='')=>`<span class="av ${cls}" style="background:${COLORS[PEOPLE.indexOf(p)%COLORS.length]}" aria-hidden="true">${esc(p.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</span>`;
+const likes=ints=>ints.some(i=>S.prefs.int.includes(i));
+function ensureChat(id){if(!S.chats[id])S.chats[id]=(SEED[id]||[]).map(([w,x,by])=>({w,x,at:'',by}))}
+
+/* ---------- Toasts ---------- */
+function toast(msg){const el=document.createElement('div');el.className='toast';el.textContent=msg;$('#toasts').append(el);setTimeout(()=>el.remove(),3600)}
+
+/* ---------- Speech: read aloud ---------- */
+let TTS=null,speakingBtn=null;
+function stopSpeak(){try{TTS&&TTS.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(speakingBtn){speakingBtn.innerHTML=I('spk')+t('listen');speakingBtn=null}}
+function speak(text,btn){
+  if(speakingBtn===btn){stopSpeak();return}
+  stopSpeak();speakingBtn=btn;btn.innerHTML=I('x')+t('stop');
+  const done=()=>{if(speakingBtn===btn){btn.innerHTML=I('spk')+t('listen');speakingBtn=null}};
+  if(TTS){TTS.speak(text.slice(0,2000),{rate:.85}).then(done,e=>{done();if(e&&e.code!=='busy'&&!fallbackSpeak(text,btn))toast('Read-aloud is not available here. Please read the text on screen.')});return}
+  if(!fallbackSpeak(text,btn)){done();toast('Read-aloud is not available in this browser. The text stays on screen.')}
+}
+function fallbackSpeak(text,btn){
+  if(!('speechSynthesis' in window))return false;
+  try{const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?'hi-IN':'en-IN';u.rate=.85;u.onend=u.onerror=()=>{if(speakingBtn===btn){btn.innerHTML=I('spk')+t('listen');speakingBtn=null}};speakingBtn=btn;btn.innerHTML=I('x')+t('stop');speechSynthesis.speak(u);return true}catch(e){return false}
+}
+const listenBtn=(id)=>`<button type="button" class="btn ghost sm" data-listen="${id}">${I('spk')}${t('listen')}</button>`;
+
+/* ---------- Speech: voice typing ---------- */
+let DICT=null,rec=null,micTarget=null,micBtnEl=null;
+function micOff(){if(micBtnEl){micBtnEl.dataset.on='false';micBtnEl.innerHTML=I('mic')+`<span class="sr">${t('speak')}</span>`}micBtnEl=null;micTarget=null}
+function appendTo(el,txt){if(!txt)return;el.value=(el.value&&!/\s$/.test(el.value)?el.value+' ':el.value)+txt.trim();el.dispatchEvent(new Event('input',{bubbles:true}))}
+function toggleMic(btn){
+  const target=document.getElementById(btn.dataset.mic);
+  if(micBtnEl===btn){try{DICT?DICT.stop():rec&&rec.stop()}catch(e){}micOff();return}
+  if(micBtnEl)micOff();
+  if(DICT){micBtnEl=btn;micTarget=target;btn.dataset.on='true';btn.innerHTML=I('mic')+t('stop_speak');
+    DICT.start().catch(e=>{micOff();toast(e&&e.code==='not_granted'?'Microphone permission was not given. You can keep typing.':'Voice typing could not start. You can keep typing.')});return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Voice typing is not supported in this browser. Please type instead.');return}
+  try{rec=new SR();rec.lang=S.lang==='hi'?'hi-IN':'en-IN';rec.interimResults=false;rec.continuous=false;
+    rec.onresult=e=>{appendTo(target,[...e.results].map(r=>r[0].transcript).join(' '))};
+    rec.onerror=e=>{toast(e.error==='not-allowed'||e.error==='service-not-allowed'?'The microphone is blocked here. You can keep typing.':'Could not hear clearly. Please try again or type.')};
+    rec.onend=()=>micOff();
+    micBtnEl=btn;micTarget=target;btn.dataset.on='true';btn.innerHTML=I('mic')+t('stop_speak');rec.start()}catch(e){micOff();toast('Voice typing could not start. Please type instead.')}
+}
+const micBtn=id=>`<button type="button" class="btn ghost sm mic" data-mic="${id}" aria-label="${t('speak')}">${I('mic')}<span class="sr">${t('speak')}</span></button>`;
+
+/* ---------- Faces ---------- */
+const MOUTH={great:'M7.5 13.5c1.8 3.4 7.2 3.4 9 0',good:'M8.5 14.5c1.5 1.6 5.5 1.6 7 0',okay:'M9 15h6',low:'M8.5 16.3c1.5-1.6 5.5-1.6 7 0',tired:'M9.5 15.5h5'};
+const face=m=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>${m==='tired'?'<path d="M7.5 10h3M13.5 10h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>':'<circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/>'}<path d="${MOUTH[m]}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+
+/* ---------- Views ---------- */
+const VIEWS=[['home','home'],['humraahi','people'],['circles','cal'],['stories','book'],['connect','video'],['chat','chat'],['wellbeing','heart']];
+function renderNav(){
+  $('#tabs').innerHTML=VIEWS.map(([v,ic])=>`<a href="#${v}" ${cur===v?'aria-current="page"':''}>${I(ic)}${t('nav_'+v)}</a>`).join('');
+  $('#bnav').innerHTML=VIEWS.map(([v,ic])=>`<a href="#${v}" ${cur===v?'aria-current="page"':''} aria-label="${t('nav_'+v)}">${I(ic)}<span>${t('bn_'+v)}</span></a>`).join('');
+}
+
+const HERO=`<svg class="art" viewBox="0 0 480 360" role="img" aria-label="Two cups of chai on a garden bench under a marigold garland">
+<circle cx="360" cy="110" r="70" fill="#F6D7C3"/><path d="M0 250h480v110H0z" fill="#F3E7D6"/>
+<path d="M10 40q115 60 230 0t230 0" fill="none" stroke="#7A8F4A" stroke-width="2"/>
+${[30,62,94,126,158,190,222,258,290,322,354,386,418,450].map((x,i)=>{const y=40+Math.sin((x%230)/230*Math.PI)*28*(x<240?1:1);return `<circle cx="${x}" cy="${y+8}" r="9" fill="${i%2?'#E9902F':'#F2B430'}"/>`}).join('')}
+<path d="M60 230h360" stroke="#A13D4C" stroke-width="14" stroke-linecap="round"/><path d="M60 205h360" stroke="#A13D4C" stroke-width="10" stroke-linecap="round"/><path d="M60 180h360" stroke="#A13D4C" stroke-width="10" stroke-linecap="round"/>
+<path d="M90 236v70M390 236v70M110 236l-14 70M370 236l14 70" stroke="#7E2E3B" stroke-width="10" stroke-linecap="round"/>
+<path d="M150 214l8 -44h40l8 44z" fill="#C8643F"/><path d="M150 214h56" stroke="#9E4A2E" stroke-width="4"/><ellipse cx="178" cy="170" rx="20" ry="5" fill="#8A5A3C"/>
+<path d="M270 214l8 -44h40l8 44z" fill="#D97757"/><path d="M270 214h56" stroke="#9E4A2E" stroke-width="4"/><ellipse cx="298" cy="170" rx="20" ry="5" fill="#8A5A3C"/>
+<path d="M172 155c-8-12 8-18 0-32M184 158c-8-12 8-18 0-32M292 155c-8-12 8-18 0-32M304 158c-8-12 8-18 0-32" stroke="#C9B8A6" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="212" y="196" width="46" height="18" rx="2" fill="#FDFBF7" stroke="#4B5563" stroke-width="1.5"/><path d="M218 202h34M218 208h22" stroke="#4B5563" stroke-width="1.5"/>
+<path d="M420 300h40l-6 40h-28z" fill="#C8643F"/><path d="M440 300c-4-30-24-36-30-58M440 300c4-34 18-40 28-62M440 300c0-30-2-44 0-70" stroke="#3E7A4A" stroke-width="4" fill="none"/><circle cx="410" cy="240" r="9" fill="#F2B430"/><circle cx="468" cy="236" r="9" fill="#E9902F"/><circle cx="440" cy="228" r="9" fill="#F2B430"/>
+</svg>`;
+
+function greet(){const h=new Date().getHours();return t(h<12?'good_morning':h<17?'good_afternoon':'good_evening')}
+function evDate(e){return fmtD(addD(e.d))}
+function evName(e){return S.lang==='hi'?e.hi:e.name}
+
+function comfortChips(e){return (e.comfort||[]).map(c=>`<span class="chip comf">${I(COMF_IC[c])}${esc(S.lang==='hi'?COMF_HI[c]:c)}</span>`).join('')}
+function vHome(){
+  const tea=EVENTS[0],r=S.rsvps[tea.id],td=today.toDateString(),hr=new Date().getHours(),di=dayIdx(),sh=S.promptShares[td]||[];
+  const q=VIEWS.slice(1).map(([v,ic])=>`<a class="qcard" href="#${v}"><span class="ic">${I(ic)}</span><span><b>${t('nav_'+v)}</b><span>${t('q_'+v)}</span></span></a>`).join('');
+  const greetHtml=S.greetDone===td?(S.greetSaid===td?`<div class="greet"><span>${I('check')} ${t('greeted')}</span><a class="btn ghost sm" href="#chat" data-open-chat="tea">${I('chat')}${t('group')}</a></div>`:''):`<div class="greet"><p style="margin:0;font-size:1.1rem;font-weight:600">${t(hr<12?'greet_m':hr<17?'greet_a':'greet_e')}</p><div class="row"><button class="btn" id="say-hello">${I('chat')}${t('say_hello')}</button><button class="btn ghost" id="greet-later">${t('maybe')}</button></div></div>`;
+  const prompts=[['p_news','news',NEWS[di%NEWS.length]],['p_memory','memory',MEMORY[di%MEMORY.length]],['p_qotd','qotd',QOTD[di%QOTD.length]]];
+  return `<div class="wrap">
+  <div class="hero"><div>
+    <h1 id="h-home">${greet()}, ${S.lang==='hi'?'नमस्ते':'Namaste'}</h1>
+    <p style="font-size:1.1rem">${t('home_sub')}</p>
+    <h2 style="font-size:1.15rem;margin-top:18px">${t('mood_q')}</h2>
+    <div class="moods" role="group" aria-label="${t('mood_q')}">${['great','good','okay','low','tired'].map(m=>`<button data-mood="${m}" aria-pressed="${!!(S.mood&&S.mood.m===m&&S.mood.d===td)}">${face(m)}${t(m)}</button>`).join('')}</div>
+    <p class="small muted" id="mood-note" style="margin-top:10px">${S.mood&&S.mood.d===td?t('mood_saved'):''}</p>
+  </div>${HERO}</div>
+  ${greetHtml}
+  <div class="card tea">
+    <div class="when"><span>${S.lang==='hi'?'आज':'Today'}<b>4:30</b>PM</span></div>
+    <div>
+      <span class="chip terra">${t('todays_tea')}</span>
+      <h2 style="margin-top:8px">${esc(evName(tea))}</h2>
+      <p>${esc(tea.desc)}</p>
+      <p class="muted">${I('pin')} ${esc(tea.place)}</p>
+      <div class="a11y" style="margin-bottom:12px">${tea.a11y.map(a=>`<span class="chip">${I('check')}${esc(a)}</span>`).join('')}${comfortChips(tea)}</div>
+      <div class="row">${r?`<span class="going">${I('check')} ${t('going')}${r.buddy&&r.buddyName?` · ${L('Buddy','साथी')}: ${esc(r.buddyName)}`:''}</span><button class="btn ghost sm" data-rsvp="${tea.id}">${t('change_rsvp')}</button>${shareBtn(tea)}`:`<button class="btn" data-rsvp="${tea.id}">${I('check')}${t('rsvp')}</button>`}${listenBtn('ev-'+tea.id)}</div>
+    </div>
+  </div>
+  <section class="card" style="margin-top:22px" aria-labelledby="pr-h">
+    <h2 id="pr-h">${t('prompts_h')}</h2><p class="muted" style="margin:0">${t('prompts_sub')}</p>
+    <div class="prompts">${prompts.map(([lk,k,txt])=>`<div class="prompt"><span><span class="chip ${k==='news'?'terra':''}">${t(lk)}</span></span><p>${esc(txt)}</p>${k==='news'?`<span class="sample">${L('Sample headline','नमूना ख़बर')}</span>`:''}<div class="row">${sh.includes(k)?`<span class="chip ok">${I('check')}${t('shared')}</span>`:`<button class="btn sm" data-prompt="${k}">${I('send')}${t('share_chat')}</button>`}${listenBtn('pr-'+k)}</div></div>`).join('')}</div>
+  </section>
+  <div class="sec-h"><h2>${t('quick')}</h2><button class="btn ghost" id="weekly">${I('print')}${t('weekly')}</button></div>
+  <div class="qcards">${q}</div>
+  <p class="sample" style="margin-top:14px">${S.lang==='hi'?'सभी लोग, कार्यक्रम और स्थान नमूना सामग्री हैं।':'All people, events and venues shown are sample content.'}</p>
+  </div>`;
+}
+
+let filt='all';
+function vHumraahi(){
+  const list=PEOPLE.filter(p=>filt==='all'||filt==='vol'?(filt==='all'||p.vol):p.int.includes(filt)).sort((a,b)=>likes(b.int)-likes(a.int));
+  const b=S.buddyReq;
+  return `<div class="wrap">
+  <h1>${t('h_humraahi')}</h1><p class="muted" style="max-width:70ch">${t('sub_humraahi')}</p>
+  <div class="buddybar"><div style="max-width:60ch"><b>${t('request_buddy')}</b><br>${t('buddy_bar')}${b?`<br><span class="chip ok" style="margin-top:6px">${I('check')} ${t('buddy_on')}: ${esc(b.event)}</span>`:''}</div>
+    <label class="switch"><input type="checkbox" id="buddy-toggle" ${b?'checked':''}><i></i><span>${b?t('buddy_on'):t('request_buddy')}</span></label></div>
+  <div class="filters" role="group" aria-label="Filter by interest">
+    ${['all',...INT.filter(i=>i!=='food'),'vol'].map(f=>`<button data-filt="${f}" aria-pressed="${filt===f}">${f==='all'?t('all'):f==='vol'?t('verified'):t(f)}</button>`).join('')}
+  </div>
+  <div class="grid">${list.map(p=>{const c=S.friends.includes(p.id),m=likes(p.int);return `<article class="card prof ${m?'match':''}">
+    <div class="who">${av(p)}<div><h3 style="margin:0">${esc(p.name)}${p.vol?'':`, ${p.age}`}</h3><div class="muted small">${I('pin')} ${esc(p.place)}</div></div></div>
+    ${p.vol?`<span class="badge-v">${I('shield')}${t('verified')} · ${esc(p.vol)}</span>`:''}
+    ${m?`<span class="chip terra">${I('star')}${t('match')}</span>`:''}
+    ${teachRow(p)}
+    <p style="margin:0">${esc(p.bio)}</p>
+    <div class="a11y">${p.int.map(i=>`<span class="chip">${t(i)}</span>`).join('')}</div>
+    <div class="row" style="margin-top:6px">${c?`<span class="chip ok">${I('check')}${t('connected')}</span><a class="btn sm" href="#chat" data-open-chat="${p.id}">${I('chat')}${t('message')}</a>`:`<button class="btn" data-connect="${p.id}">${I('plus')}${t('connect_btn')}</button>`}</div>
+  </article>`}).join('')||`<p>${S.lang==='hi'?'इस रुचि के लिए अभी कोई प्रोफ़ाइल नहीं।':'No profiles for this interest yet.'}</p>`}</div>
+  <p class="sample" style="margin-top:14px">${S.lang==='hi'?'प्रोफ़ाइल नमूना हैं।':'Profiles are sample content.'}</p></div>`;
+}
+
+function evCard(e){
+  const r=S.rsvps[e.id],m=likes(e.int);
+  return `<article class="card ev ${m?'match':''}">
+    <span class="row"><span class="chip">${e.mode==='online'?t('online'):t('nearby')}</span>${m?`<span class="chip terra">${I('star')}${t('match')}</span>`:''}</span>
+    <h3 style="margin:0">${esc(evName(e))}</h3>
+    <div class="meta"><span>${I('cal')} ${evDate(e)}</span><span>${I('clock')} ${e.time}</span><span>${I('pin')} ${esc(e.place)}</span></div>
+    <p style="margin:0">${esc(e.desc)}</p>
+    <div class="a11y">${e.a11y.map(a=>`<span class="chip">${I('check')}${esc(a)}</span>`).join('')}</div>
+    ${e.comfort.length?`<div><div class="small" style="font-weight:700;margin-bottom:4px">${t('comfort')}</div><div class="a11y">${comfortChips(e)}</div></div>`:''}
+    ${r?`<div class="going">${I('check')} ${t('going')}${r.buddy?` · ${L('Companion Buddy','साथी बडी')}: ${esc(r.buddyName||'')}`:''}${r.assist?` · ${L('Assistance','सहायता')} ✓`:''}</div>`:''}
+    <div class="row">${r?`<button class="btn ghost sm" data-rsvp="${e.id}">${t('change_rsvp')}</button>${shareBtn(e)}`:`<button class="btn" data-rsvp="${e.id}">${I('check')}${t('rsvp')}</button>`}</div>
+    <div class="row"><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waText(e))}">${I('wa')}${t('save_wa')}</a><button class="btn ghost sm" data-print="${e.id}">${I('print')}${t('print')}</button>${listenBtn('ev-'+e.id)}</div>
+  </article>`;
+}
+function waText(e){const r=S.rsvps[e.id];return `Humraahi Circle event\n${e.name}\nDate: ${evDate(e)}\nTime: ${e.time}\nVenue: ${e.place}\nAccess: ${e.a11y.join(', ')}${r&&r.buddy?'\nCompanion Buddy: requested (meet 15 min before start at the entrance)':''}`}
+function vCircles(){
+  const mode=S.prefs.mode;
+  const evs=[...EVENTS].sort((a,b)=>(mode!=='both'?(b.mode===mode)-(a.mode===mode):0)||likes(b.int)-likes(a.int)||a.d-b.d);
+  const cs=[...CIRCLES].sort((a,b)=>likes([b.int])-likes([a.int]));
+  return `<div class="wrap">
+  <h1>${t('h_circles')}</h1><p class="muted">${t('sub_circles')}</p>
+  <div class="grid">${cs.map(c=>{const j=S.circles.includes(c.id),m=likes([c.int]);return `<article class="card circle ${m?'match':''}">
+    <div class="top"><span class="av s" style="background:${COLORS[CIRCLES.indexOf(c)]}">${I(c.int==='garden'?'leaf':c.int==='music'?'star':c.int==='news'?'clock':'book')}</span><div><h3 style="margin:0">${esc(S.lang==='hi'?c.hi:c.name)}</h3><span class="small muted">${esc(c.when)} · ${c.members+(j?1:0)} ${S.lang==='hi'?'सदस्य':'members'}</span></div></div>
+    ${m?`<span class="chip terra">${I('star')}${t('match')}</span>`:''}
+    <p style="margin:0">${esc(c.desc)}</p>
+    <div class="row">${j?`<span class="chip ok">${I('check')}${t('joined')}</span><button class="btn ghost sm" data-circle="${c.id}">${t('leave')}</button>`:`<button class="btn" data-circle="${c.id}">${I('plus')}${t('join')}</button>`}</div>
+  </article>`}).join('')}</div>
+  <div class="sec-h"><div><h2 id="events">${t('h_events')}</h2><p class="muted" style="margin:0">${t('sub_events')}</p></div></div>
+  <div class="grid">${evs.map(evCard).join('')}</div>
+  <p class="sample" style="margin-top:14px">${S.lang==='hi'?'कार्यक्रम और स्थान नमूना हैं।':'Events and venues are sample content.'}</p></div>`;
+}
+
+function vStories(){
+  const all=[...S.stories,...STORIES];
+  return `<div class="wrap">
+  <h1>${t('h_stories')}</h1><p class="muted">${t('sub_stories')}</p>
+  <div class="two">
+    <form class="card" id="story-form"><h2 style="font-size:1.3rem">${I('plus')} ${t('write_story')}</h2>
+      <div class="field"><label for="st-name">${t('your_name')}</label><input type="text" id="st-name" autocomplete="name" required></div>
+      <div class="field"><label for="st-title">${t('story_title')}</label><input type="text" id="st-title" required></div>
+      <div class="field"><label for="st-body">${t('story_body')}</label><div class="micwrap"><textarea id="st-body" required placeholder="${S.lang==='hi'?'लिखें या माइक दबाकर बोलें…':'Write, or press the microphone and speak…'}"></textarea>${micBtn('st-body')}</div></div>
+      <div class="vnrow">${vnRecBtn('story')}<div class="vnslot">${S.vnDraft.story?vnBar(S.vnDraft.story,'d-story')+`<button type="button" class="btn ghost sm" data-vndel="story">${I('x')}${t('discard')}</button>`:''}</div></div>
+      <button class="btn terra" type="submit">${I('send')}${t('publish')}</button>
+    </form>
+    <div class="grid" style="grid-template-columns:1fr">${all.map(s=>`<article class="card story"><h3 style="margin:0">${esc(s.title)}</h3><span class="small muted">${S.lang==='hi'?'लेखक':'By'} ${esc(s.name)}${s.mine?` · <span class="chip ok">${S.lang==='hi'?'आपकी कहानी':'Your story'}</span>`:''}</span><blockquote>${esc(s.body)}</blockquote>${s.vn?vnBar(s.vn,'st-'+s.id):''}<div class="row">${listenBtn('st-'+s.id)}</div></article>`).join('')}</div>
+  </div>
+  <div class="sec-h"><div><h2>${t('h_learn')}</h2><p class="muted" style="margin:0">${t('sub_learn')}</p></div></div>
+  ${GUIDES.map(g=>`<details class="guide"><summary>${I('book')} ${esc(g.title)}</summary><ol>${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="row" style="margin-bottom:14px">${listenBtn('gd-'+g.id)}</div></details>`).join('')}
+  <div class="two" style="margin-top:22px">
+    <form class="card" id="tech-form"><h3>${I('hand')} ${t('book_buddy')}</h3>
+      <div class="field"><label for="tb-what">${t('topic')}</label><select id="tb-what"><option>WhatsApp video calls</option><option>UPI and online payments safety</option><option>Sending photos to family</option><option>Spotting scam messages</option><option>Booking tickets online</option></select></div>
+      <div class="field"><label for="tb-when">${t('pref_time')}</label><select id="tb-when"><option>Weekday morning</option><option>Weekday evening</option><option>Saturday morning</option><option>Sunday afternoon</option></select></div>
+      <button class="btn" type="submit">${t('book')}</button>
+      <div style="margin-top:10px">${S.tech.map(x=>`<div class="entry"><span><b>${esc(x.who)}</b> · ${esc(x.what)}</span><span class="muted small">${esc(x.when)}</span></div>`).join('')}</div>
+    </form>
+    <form class="card" id="teach-form"><h3>${I('star')} ${t('volunteer')}</h3>
+      <div class="field"><label for="tc-skill">${t('skill')}</label><input type="text" id="tc-skill" placeholder="${S.lang==='hi'?'जैसे: बुनाई, हिसाब-किताब, शास्त्रीय संगीत':'e.g. knitting, accounts, classical music'}" required></div>
+      <button class="btn terra" type="submit">${t('offer')}</button>
+      <div style="margin-top:10px">${S.teach.map(x=>`<div class="entry"><span><b>${esc(x.who)}</b> · ${esc(x.what)}</span></div>`).join('')}</div>
+    </form>
+  </div>
+  <p class="sample" style="margin-top:14px">${S.lang==='hi'?'सामुदायिक कहानियाँ और बोर्ड प्रविष्टियाँ नमूना हैं।':'Community stories and board entries are sample content.'}</p></div>`;
+}
+
+let call=null,callTimer=null,callPick=null;
+function vConnect(){
+  const fr=S.friends.map(person).filter(Boolean);callPick=callPick&&S.friends.includes(callPick)?callPick:fr[0]?.id;
+  const p=call?person(call.who):null;
+  const DAYS=S.lang==='hi'?['सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार','रविवार']:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  return `<div class="wrap">
+  <h1>${t('h_connect')}</h1><p class="muted">${t('sub_connect')}</p>
+  <div class="two">
+  <div>${call?`<div class="room" aria-live="polite">
+      <div class="tiles"><div class="tile ${call.connected?'':'ring'}">${call.type==='video'&&call.connected?`<div>${av(p)}<div style="margin-top:8px">${esc(p.name)}</div><div class="small" style="opacity:.8">${S.lang==='hi'?'वीडियो (अभ्यास)':'Video (simulated)'}</div></div>`:`<div>${av(p)}<div style="margin-top:8px">${call.connected?esc(p.name):(S.lang==='hi'?'जोड़ रहे हैं…':'Ringing…')}</div></div>`}<span class="nm">${esc(p.name)}</span></div>
+      <div class="tile me"><div>${call.cam&&call.type==='video'?(S.lang==='hi'?'आप':'You'):(S.lang==='hi'?'कैमरा बंद':'Camera off')}</div><span class="nm">${S.lang==='hi'?'आप':'You'}${call.mute?' · '+(S.lang==='hi'?'म्यूट':'muted'):''}</span></div></div>
+      <div style="text-align:center;font-size:1.3rem;font-weight:700" id="call-time">00:00</div>
+      <div class="callbar"><button class="btn" data-call="mute">${I(call.mute?'mute':'mic')}${call.mute?(S.lang==='hi'?'आवाज़ चालू':'Unmute'):(S.lang==='hi'?'म्यूट':'Mute')}</button>${call.type==='video'?`<button class="btn" data-call="cam">${I(call.cam?'video':'cam')}${call.cam?(S.lang==='hi'?'कैमरा बंद':'Camera off'):(S.lang==='hi'?'कैमरा चालू':'Camera on')}</button>`:''}<button class="btn end" data-call="end">${I('phone')}${t('end_call')}</button></div>
+    </div>`:`<div class="card"><h2 style="font-size:1.3rem">${t('call_with')}</h2>
+      ${fr.length?`<div class="optrow" role="group">${fr.map(f=>`<button data-callpick="${f.id}" aria-pressed="${callPick===f.id}">${esc(f.name)}</button>`).join('')}</div>
+      <div class="row" style="margin-top:16px"><button class="btn" data-start="video">${I('video')}${t('start_video')}</button><button class="btn ghost" data-start="voice">${I('phone')}${t('start_voice')}</button></div>`:`<p>${t('no_friends')}</p><a class="btn" href="#humraahi">${t('nav_humraahi')}</a>`}
+    </div>`}
+    <div class="card" style="margin-top:18px;background:var(--warm)"><h3>${I('wa')} ${t('wa_continue')}</h3><p>${t('wa_sub')}</p>
+      <a class="btn terra" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Namaste! Shall we have a video call today? (sent from Humraahi Circle)')}">${I('wa')}${t('wa_continue')}</a></div>
+  </div>
+  <form class="card" id="sched-form"><h2 style="font-size:1.3rem">${I('cal')} ${t('schedule')}</h2>
+    <div class="field"><label for="sc-with">${t('with')}</label><select id="sc-with">${fr.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}<option value="vol">${S.lang==='hi'?'हमराही स्वयंसेवक':'A Humraahi volunteer'}</option></select></div>
+    <div class="field"><label for="sc-day">${t('day')}</label><select id="sc-day">${DAYS.map(d=>`<option>${d}</option>`).join('')}</select></div>
+    <div class="field"><label for="sc-time">${t('time')}</label><select id="sc-time">${['9:00 AM','10:30 AM','12:00 PM','4:00 PM','5:30 PM','7:00 PM'].map(x=>`<option>${x}</option>`).join('')}</select></div>
+    <button class="btn" type="submit">${I('check')}${t('save')}</button>
+    <div style="margin-top:12px">${S.calls.map((c,i)=>`<div class="entry"><span>${I('clock')} <b>${esc(c.day)}</b>, ${esc(c.time)} · ${esc(c.with)}</span><button type="button" class="btn ghost sm" data-uncall="${i}">${t('remove')}</button></div>`).join('')}</div>
+  </form>
+  </div></div>`;
+}
+
+let active='bot',typingId=null;
+const CHIPS={friend:['Would you like to join for tea?',"Let's go to the event together",'How are you today?','Shall we do a video call?'],bot:['Suggest a circle for me','Help me write my story','How do I make a video call?','I feel a bit lonely']};
+const CHIPS_HI={friend:['चाय पर चलेंगे?','चलिए साथ में कार्यक्रम चलें','आज कैसे हैं आप?','वीडियो कॉल करें?'],bot:['मेरे लिए कोई मंडली सुझाएँ','मेरी कहानी लिखने में मदद करें','वीडियो कॉल कैसे करें?','मुझे थोड़ा अकेलापन लग रहा है']};
+function vChat(){
+  ensureChat('tea');
+  if(active!=='bot'&&active!=='tea'&&!S.friends.includes(active))active='bot';
+  const isBot=active==='bot',isTea=active==='tea',scam=isBot&&S.botMode==='scam',p=(isBot||isTea)?null:person(active);
+  if(!isBot)ensureChat(active);
+  const msgs=isBot?(scam?S.scam:S.bot):S.chats[active];
+  const chips=scam?SCAM_EX:(S.lang==='hi'?CHIPS_HI:CHIPS)[isBot?'bot':'friend'];
+  const prev=id=>{const m=(S.chats[id]||[]).at(-1);const x=m?(m.vn?t('voice_note'):m.x):'';return esc(x.slice(0,34))+(x.length>34?'…':'')};
+  const verd={risky:L('Looks risky','जोखिम भरा लगता है'),caution:L('Be careful','सावधान रहें'),ok:L('No common warning signs found','आम चेतावनी संकेत नहीं मिले')};
+  const botAv=`<span class="av s" style="background:#FBF1D8;color:#7A5608">${I('bot')}</span>`,teaAv=`<span class="av s" style="background:#FDF3DA;color:#7A5608">${I('people')}</span>`;
+  const mh=(m,i)=>{const cls=m.w==='me'?'me':isBot?'bot':'them';const sc=m.kind==='scam'?' scam '+m.level:'';const by=isTea&&m.w!=='me'&&m.by&&person(m.by)?`<b class="small" style="display:block">${esc(person(m.by).name)}</b>`:'';const vd=m.kind==='scam'?`<span class="verdict ${m.level}">${verd[m.level]}</span>\n`:'';const body=m.vn?vnBar(m.vn,'m-'+active+(scam?'s':'')+i):esc(m.x);return `<div class="m ${cls}${sc}">${by}${vd}${body}${m.at?`<small>${esc(m.at)}</small>`:''}</div>`};
+  const head=isBot?`<div class="chead bot">${botAv}<div style="flex:1"><b>${t('bot')}</b> <span class="dbadge">${t('digital')}</span><div class="small muted">${t('bot_note')}</div><div class="modes" role="group" aria-label="${t('bot')}"><button type="button" data-botmode="talk" aria-pressed="${!scam}">${I('chat')}${t('talk_mode')}</button><button type="button" data-botmode="scam" aria-pressed="${scam}">${I('shield')}${t('scam_mode')}</button></div></div></div>`
+    :isTea?`<div class="chead">${teaAv}<div><b>${t('group')}</b><div class="small muted">${TEA_M.map(id=>person(id).name.split(' ')[0]).join(', ')} ${L('and you','और आप')} · ${L('meets today','आज मुलाक़ात')} ${EVENTS[0].time}</div></div></div>`
+    :`<div class="chead">${av(p,'s')}<div><b>${esc(p.name)}</b><div class="small muted">${esc(p.place)}${p.vol?' · '+t('verified'):''}</div></div></div>`;
+  const list=`<h3>${t('digital')}</h3>
+      <button class="citem bot" data-chat="bot" aria-current="${isBot}">${botAv}<span><b>${t('bot')}</b><br><span class="dbadge">${I('bot','style="width:1em;height:1em"')}${t('digital')}</span></span></button>
+      <h3>${t('circles_list')}</h3>
+      <button class="citem" data-chat="tea" aria-current="${isTea}">${teaAv}<span><b>${t('group')}</b><br><span class="small muted">${prev('tea')}</span></span></button>
+      <h3>${t('friends')} (${S.friends.length})</h3>
+      ${S.friends.map(id=>{const f=person(id);if(!f)return'';ensureChat(id);return `<button class="citem" data-chat="${id}" aria-current="${active===id}">${av(f,'s')}<span><b>${esc(f.name)}</b>${f.vol?` <span class="badge-v" style="font-size:.7rem">${I('shield','style="width:1em;height:1em"')}${esc(f.vol)}</span>`:''}<br><span class="small muted">${prev(id)}</span></span></button>`}).join('')||`<p class="small muted" style="padding:0 16px">${t('no_friends')}</p>`}`;
+  const typingHtml=typingId===active?`<div class="typing">${scam?L('Humraahi Bot is checking…','हमराही बॉट जाँच रहा है…'):(isBot?t('bot'):isTea?L('Someone','कोई सदस्य'):esc(p.name.split(' ')[0]))+(scam?'':' '+L('is typing…','लिख रहे हैं…'))}</div>`:'';
+  const chipHtml=`<div class="chips">${scam?`<span class="small muted" style="align-self:center;flex:none">${L('Try an example:','उदाहरण आज़माएँ:')}</span>`:''}${chips.map(c=>`<button type="button" data-qr="${esc(c)}" ${scam?`title="${esc(c)}"`:''}>${esc(scam&&c.length>36?c.slice(0,34)+'…':c)}</button>`).join('')}</div>`;
+  const vnPrev=!scam&&S.vnDraft.chat?`<div class="vnprev">${vnBar(S.vnDraft.chat,'d-chat')}<button type="button" class="btn sm" data-vnsend>${I('send')}${t('send_vn')}</button><button type="button" class="btn ghost sm" data-vndel="chat">${I('x')}${t('discard')}</button></div>`:'';
+  const compose=`<form class="compose" id="compose">${scam?`<textarea id="chat-in" rows="3" placeholder="${t('scam_ph')}" aria-label="${t('scam_ph')}"></textarea>`:`<input type="text" id="chat-in" placeholder="${t('type_msg')}" aria-label="${t('type_msg')}" autocomplete="off">${micBtn('chat-in').replace('mic"','" style="flex:none"')}${vnRecBtn('chat',true)}`}<button class="btn" type="submit">${I(scam?'shield':'send')}<span>${scam?t('check'):t('send')}</span></button></form>`;
+  return `<div class="wrap"><h1>${t('h_chat')}</h1>
+  <div class="chat"><div class="clist">${list}</div>
+    <div class="cmain">${head}
+      <div class="msgs" id="msgs" aria-live="polite">${scam?`<div class="scamintro">${I('shield')} ${t('scam_intro')}</div>`:''}${msgs.map(mh).join('')}${typingHtml}</div>
+      ${chipHtml}${vnPrev}${compose}
+    </div></div>
+  <p class="sample" style="margin-top:10px">${L('Friend and group replies are simulated for this sample. Scam-Check Helper gives general guidance only.','मित्रों और समूह के जवाब नमूने के लिए स्वचालित हैं। धोखाधड़ी जाँच सहायक केवल सामान्य मार्गदर्शन देता है।')}</p></div>`;
+}
+
+let bTimer=null,bOn=false,bPhase=0,bCycles=0;
+function vWellbeing(){
+  const ai=S.affIdx??(Math.floor(today.getTime()/864e5)%AFFIRM.length);
+  const pv=S.privacy;
+  const opt=(k,v,l)=>`<button data-pv="${k}" data-val="${v}" aria-pressed="${pv[k]===v}">${t(l)}</button>`;
+  return `<div class="wrap">
+  <h1>${t('h_care')}</h1><p class="muted">${t('sub_care')}</p>
+  <div class="two">
+    <div class="card breath"><h2 style="font-size:1.3rem">${t('breathe')} · 4-4-4-4</h2>
+      <div class="bbox"><div class="bdot" id="bdot"></div><span class="lbl" id="bcount"></span></div>
+      <div class="bphase" id="bphase" aria-live="polite">${S.lang==='hi'?'तैयार होने पर शुरू करें':'Start when you are ready'}</div>
+      <div class="row" style="justify-content:center"><button class="btn" id="btoggle">${I('clock')}${t('start')}</button></div>
+      <p class="small muted" id="bcycles">${S.lang==='hi'?'4 गिनती में साँस लें, 4 रोकें, 4 में छोड़ें, 4 रोकें।':'In for 4, hold for 4, out for 4, hold for 4.'}</p>
+    </div>
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="card"><span class="chip terra">${t('affirm')}</span><p class="affirm" style="margin-top:12px">${esc(AFFIRM[ai])}</p><div class="row"><button class="btn ghost sm" id="aff-next">${I('star')}${t('another')}</button>${listenBtn('aff')}</div></div>
+      <div class="card help"><h3>${I('phone')} ${t('helplines')}</h3>
+        <div><span>${S.lang==='hi'?'एल्डरलाइन (वरिष्ठ नागरिक हेल्पलाइन)':'Elderline – National Helpline for Senior Citizens'}</span><b>14567</b></div>
+        <div><span>${S.lang==='hi'?'टेली-मानस (मानसिक स्वास्थ्य, 24×7)':'Tele-MANAS – mental health support, 24×7'}</span><b>14416</b></div>
+        <div><span>${S.lang==='hi'?'साइबर अपराध / ऑनलाइन धोखाधड़ी':'Cyber-crime and online fraud'}</span><b>1930</b></div>
+        <div><span>${S.lang==='hi'?'आपातकाल':'Emergency'}</span><b>112</b></div>
+        <p class="small muted" style="margin:0">${S.lang==='hi'?'किसी से बात करना हिम्मत का काम है।':'Reaching out is a sign of strength, not weakness.'}</p></div>
+    </div>
+  </div>
+  <section class="card" id="privacy" style="margin-top:26px" aria-labelledby="pv-h"><h2 id="pv-h">${I('shield')} ${t('h_privacy')}</h2>
+    <p class="muted">${S.lang==='hi'?'आप तय करते हैं कि कौन आपको देखे और संपर्क करे। बदलाव तुरंत सहेजे जाते हैं।':'You decide who sees you and who can reach you. Changes save instantly.'}</p>
+    <div class="opt"><b>${t('see_profile')}</b><div class="optrow">${opt('see','friends','friends_only')}${opt('see','hood','neighbourhood')}${opt('see','all','everyone')}</div></div>
+    <div class="opt"><b>${t('contact_me')}</b><div class="optrow">${opt('contact','friends','friends_only')}${opt('contact','hood','neighbourhood')}${opt('contact','all','everyone')}</div></div>
+    <label class="switch"><input type="checkbox" id="pv-city" ${pv.city?'checked':''}><i></i><span>${t('show_city')}</span></label><br>
+    <label class="switch"><input type="checkbox" id="pv-online" ${pv.online?'checked':''}><i></i><span>${t('show_online')}</span></label>
+    <form id="trusted-form" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px" novalidate>
+      <h3>${I('wa')} ${t('trusted_h')}</h3>
+      <p class="small muted">${L('Used only to pre-fill "Share RSVP with Trusted Contact" messages. Saved only in this browser. You always choose whether to send.','केवल "भरोसेमंद व्यक्ति को बताएँ" संदेश भरने के लिए। केवल इसी ब्राउज़र में सहेजा जाता है। भेजना है या नहीं, यह हमेशा आप तय करते हैं।')}</p>
+      <div class="two" style="gap:12px"><div class="field"><label for="tr-name">${t('trusted_name')}</label><input type="text" id="tr-name" value="${esc(S.trusted.name)}" autocomplete="off" placeholder="${L('Son, daughter, neighbour…','बेटा, बेटी, पड़ोसी…')}"></div>
+      <div class="field"><label for="tr-phone">${t('trusted_phone')}</label><input type="tel" id="tr-phone" inputmode="numeric" autocomplete="off" value="${esc(S.trusted.phone)}" placeholder="98XXXXXXXX" aria-describedby="tr-err"><span class="small" id="tr-err" role="alert" style="color:#B42318"></span></div></div>
+      <button class="btn" type="submit">${I('check')}${t('save')}</button>
+    </form>
+  </section></div>`;
+}
+
+/* ---------- Router ---------- */
+const R={home:vHome,humraahi:vHumraahi,circles:vCircles,stories:vStories,connect:vConnect,chat:vChat,wellbeing:vWellbeing};
+let cur='home';
+let fresh=false;
+function render(){
+  const ae=document.activeElement,aid=ae&&ae.id&&ae.closest&&ae.closest('#v-'+cur)?ae.id:null;
+  const keep={};if(!fresh)$$(`#v-${cur} input[id],#v-${cur} textarea[id],#v-${cur} select[id]`).forEach(e=>{if(e.type!=='checkbox')keep[e.id]=e.value});fresh=false;
+  stopSpeak();stopBreath();stopVN();if(micBtnEl)micOff();for(const k in VNREG)delete VNREG[k];
+  document.documentElement.lang=S.lang==='hi'?'hi':'en';
+  document.documentElement.className='fs-'+S.fs;
+  $$('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  $$('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===S.fs));
+  renderNav();
+  for(const v in R){const el=$('#v-'+v);if(v===cur){el.hidden=false;el.innerHTML=R[v]()}else{el.hidden=true;el.innerHTML=''}}
+  for(const id in keep){const e=document.getElementById(id);if(e&&e.closest('#v-'+cur))e.value=keep[id]}
+  if(aid){const e=document.getElementById(aid);if(e){try{e.focus({preventScroll:true});if(/^(text|textarea|tel)$/.test(e.type))e.setSelectionRange(e.value.length,e.value.length)}catch(x){}}}
+  if(cur==='chat'){const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}
+  if(cur==='connect'&&call)tickCall();
+  updRecUI();
+}
+function go(){const h=location.hash.slice(1);const n=R[h]?h:'home';const changed=n!==cur;cur=n;render();if(changed)scrollTo({top:0})}
+addEventListener('hashchange',go);
+
+/* ---------- Text for read-aloud ---------- */
+function textFor(id){
+  if(id.startsWith('ev-')){const e=EVENTS.find(x=>x.id===id.slice(3));return `${evName(e)}. ${evDate(e)}, ${e.time}. ${e.place}. ${e.desc} ${e.a11y.join(', ')}.`}
+  if(id.startsWith('st-')){const s=[...S.stories,...STORIES].find(x=>x.id===id.slice(3));return `${s.title}, by ${s.name}. ${s.body}`}
+  if(id.startsWith('gd-')){const g=GUIDES.find(x=>x.id===id.slice(3));return g.title+'. '+g.steps.map((s,i)=>`Step ${i+1}. ${s}`).join(' ')}
+  if(id.startsWith('pr-')){const di=dayIdx(),k=id.slice(3);return k==='news'?NEWS[di%NEWS.length]:k==='memory'?MEMORY[di%MEMORY.length]:QOTD[di%QOTD.length]}
+  if(id==='aff')return AFFIRM[S.affIdx??(Math.floor(today.getTime()/864e5)%AFFIRM.length)];
+  return '';
+}
+
+/* ---------- Chat engine ---------- */
+function botReply(x){
+  const s=x.toLowerCase();
+  const has=(...w)=>w.some(k=>s.includes(k));
+  if(has('lonely','sad','alone','low','udaas','अकेल','उदास','dukhi'))return 'Thank you for telling me. Feeling lonely is something many people feel, and it says nothing bad about you.\n\nIf you like, you could:\n• Join today\'s Tea-Time Circle at 4:30 PM (a volunteer can walk with you)\n• Message one of your friends here\n• Try a few minutes of box breathing in the Well-being corner\n\nIf you would like to talk to a person right now, Elderline (14567) and Tele-MANAS (14416) are free to call.';
+  if(has('circle','group','join','मंडली','suggest','सुझा')){const ints=S.prefs.int.length?S.prefs.int:['tea','music'];const c=CIRCLES.filter(c=>ints.includes(c.int)).slice(0,2);const pick=c.length?c:CIRCLES.slice(0,2);return 'Here are circles you might enjoy:\n'+pick.map(c=>`• ${c.name} — ${c.when}`).join('\n')+'\n\nYou can join or leave them any time from Circles & Events. No pressure at all.'}
+  if(has('event','tea','chai','चाय','outing','कार्यक्रम'))return 'The next one is the Neighbourhood Tea-Time Circle today at 4:30 PM in the Community Park Pavilion. It is step-free with comfortable seating. When you RSVP, you can tick "Need a Companion Buddy?" if you\'d like someone to go with you.';
+  if(has('story','write','कहानी','memory','yaad'))return 'I would love to help you write your story. Try answering these three, one at a time:\n1. Where and when does your story happen?\n2. What happened that you still remember clearly?\n3. What did it teach you, or how did it make you feel?\n\nWrite your answers here, and you can paste them into Share Your Story. You can also press the microphone there and simply speak.';
+  if(has('video call','video','वीडियो','whatsapp'))return 'To make a WhatsApp video call:\n1. Open WhatsApp and tap the person\'s chat.\n2. Tap the small video camera symbol at the top right.\n3. To end, tap the red button.\n\nIf you would like someone to practise with you, a Student Tech Buddy can help. See Stories & Learning.';
+  if(has('upi','pay','payment','पैसे','otp','pin'))return 'A few simple UPI rules:\n• You only enter your UPI PIN to SEND money, never to receive it.\n• Never share your PIN or OTP with anyone, even if they say they are the bank.\n• Check the name on screen before paying.\nIf something feels wrong, call 1930, the national cyber-crime helpline.';
+  if(has('scam','fraud','fake','धोखा','arrest'))return 'Good that you are being careful. Real banks and police never ask for OTPs or PINs on calls. "Digital arrest" calls are always fake. If a message makes you panic, pause, hang up, and talk to someone you trust first. You can report fraud by calling 1930.\n\nTip: press "Scam-Check Helper" at the top of this chat and paste the message. I will point out any warning signs.';
+  if(has('hello','hi','namaste','नमस्ते','good morning','hey'))return 'Namaste! I\'m Humraahi Bot, a digital companion (a computer program, not a person). I can suggest circles and events, help you write your story, or explain phone and internet questions. What would you like to do?';
+  if(has('thank','धन्यवाद','shukriya'))return 'You are most welcome. I am here whenever you want to talk.';
+  return 'I\'m listening. I can help with:\n• Finding a circle or event\n• Writing your story\n• Phone, WhatsApp and UPI questions\n• A few calm minutes in the Well-being corner\n\nTell me a little more, in your own words.';
+}
+function friendReply(id,x){
+  const p=person(id),s=x.toLowerCase();
+  if(/tea|chai|चाय/.test(s))return p.vol?'I would be happy to join you for chai! Shall we say 4:30 at the tea circle?':'Chai? Always yes! See you at the tea circle at 4:30. I will save you a seat. ☕';
+  if(/event|कार्यक्रम|together|साथ/.test(s))return 'Yes, let\'s go together! I will meet you at the entrance 15 minutes before it starts.';
+  if(/video|call|कॉल/.test(s))return 'Sure, call me any time after 5. I will keep my phone close.';
+  if(/how are|कैसे/.test(s))return 'I am doing well, thank you for asking! The weather is pleasant today. How about you?';
+  return p.pool[Math.floor(Math.random()*p.pool.length)];
+}
+function groupReply(text,by){const s=text.toLowerCase();let pool;
+  if(/namaste|hello|good morning|नमस्ते|सुप्रभात|सभी को/.test(s))pool=['Namaste! Lovely to see you here.','Good morning! Chai is ready, do join us at 4:30 if you feel like it.','Namaste ji! Hope you slept well.'];
+  else if(/good news/.test(s))pool=['That is wonderful news. Thank you for sharing!','Very nice! We need more news like this.','How heartening. Shall we talk about it at the circle?'];
+  else if(/question of the day|memory prompt|\?/.test(s))pool=['What a lovely question! Mine is a long story, I will tell you at the circle.','Ha! That takes me back many years. Let me think over my chai.','I remember it so clearly. Thank you for asking!'];
+  else pool=person(by).pool;return pool[Math.floor(Math.random()*pool.length)]}
+function vnReply(id){if(id==='bot')return "Thank you for the voice note. I'm a computer program, so I can't listen to recordings. If you type a few words, I'm happy to help.";const pool=['Lovely to hear your voice! Thank you.','What a nice voice note. I listened twice!','So good to hear you. I will send one back this evening.'];return pool[Math.floor(Math.random()*pool.length)]}
+function analyzeScam(text){
+  const hits=SCAM_RULES.filter(([re])=>re.test(text)),score=hits.reduce((a,h)=>a+h[1],0);
+  const level=score>=4?'risky':score>=2?'caution':'ok';
+  const head={risky:'This looks risky. Please do not reply, click any link, pay, or share any codes.',caution:'There are a few warning signs. Please pause and check with someone you trust before doing anything.',ok:'I did not find the common warning signs. That does not guarantee it is safe: if it involves money or personal details, confirm by calling the person or company on a number you already know.'}[level];
+  const tips=level==='ok'?['Open your bank or UPI app yourself instead of using links in messages.','Never share your OTP or UPI PIN with anyone.']:['Do not tap links or call numbers given in the message.','Never share your OTP, UPI PIN, CVV or passwords. You never need your PIN to receive money.','If you already shared details or lost money, call 1930 (national cyber-crime helpline) right away, or report at cybercrime.gov.in.','Show the message to a family member or your Tech Buddy for a second opinion.'];
+  return {level,text:head+(hits.length?'\n\nWhat I noticed:\n'+hits.map(h=>'• '+h[2]).join('\n'):'')+'\n\nWhat you can do:\n'+tips.map(x=>'• '+x).join('\n')};
+}
+function sendMsg(text,id=active,vn=null){
+  text=(text||'').trim();if(!text&&!vn)return;
+  const scam=id==='bot'&&S.botMode==='scam'&&!vn;
+  if(id!=='bot')ensureChat(id);
+  const thread=id==='bot'?(scam?S.scam:S.bot):S.chats[id];
+  const msg={w:'me',x:vn?t('voice_note'):text,at:now()};if(vn)msg.vn=vn;
+  thread.push(msg);typingId=id;save();render();
+  const by=id==='tea'?TEA_M[Math.floor(Math.random()*TEA_M.length)]:null;
+  setTimeout(()=>{
+    let r;
+    if(scam){if(text.length<8)r={w:'them',x:'Please paste the whole message, link or UPI request so I can look at it properly.',at:now()};else{const a=analyzeScam(text);r={w:'them',kind:'scam',level:a.level,x:a.text,at:now()}}}
+    else{const rx=vn?vnReply(id):id==='bot'?botReply(text):id==='tea'?groupReply(text,by):friendReply(id,text);r={w:'them',x:rx,at:now()};if(by)r.by=by}
+    thread.push(r);if(typingId===id)typingId=null;save();
+    if(cur==='chat')render();
+    if(!(cur==='chat'&&active===id))toast(`${id==='bot'?t('bot'):id==='tea'?t('group'):person(id).name}: ${r.x.slice(0,60)}${r.x.length>60?'…':''}`);
+  },scam?900:id==='bot'?1100:1800+Math.random()*1400);
+}
+
+/* ---------- Call ---------- */
+function tickCall(){clearInterval(callTimer);const upd=()=>{const el=$('#call-time');if(!el||!call)return;const s=Math.floor((Date.now()-call.start)/1000);el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};upd();callTimer=setInterval(upd,1000)}
+
+/* ---------- Breathing ---------- */
+const PH=['in','hold','out','hold'];
+function stopBreath(){clearInterval(bTimer);bTimer=null;bOn=false}
+function breathStep(){
+  const dot=$('#bdot'),ph=$('#bphase'),cnt=$('#bcount');if(!dot){stopBreath();return}
+  let n=4;const k=PH[bPhase];ph.textContent=t(k);cnt.textContent=n;
+  dot.style.transform=k==='in'?'scale(1.6)':k==='out'?'scale(.6)':dot.style.transform;
+  clearInterval(bTimer);bTimer=setInterval(()=>{n--;if(n>0){cnt.textContent=n;return}bPhase=(bPhase+1)%4;if(bPhase===0){bCycles++;$('#bcycles').textContent=(S.lang==='hi'?'पूरे चक्र: ':'Rounds completed: ')+bCycles}breathStep()},1000);
+}
+
+/* ---------- Dialogs ---------- */
+function openRsvp(id){
+  const e=EVENTS.find(x=>x.id===id),r=S.rsvps[id]||{name:'',buddy:S.prefs.buddy==='yes',assist:false,notes:''};
+  $('#rsvp-form').innerHTML=`<h2 id="rsvp-h">${esc(evName(e))}</h2><p class="muted">${evDate(e)} · ${e.time}<br>${esc(e.place)}</p>
+  <div class="field"><label for="rv-name">${t('your_name')}</label><input type="text" id="rv-name" autocomplete="name" value="${esc(r.name)}" required></div>
+  <label class="check"><input type="checkbox" id="rv-buddy" ${r.buddy?'checked':''}>${t('need_buddy')}</label>
+  <label class="check"><input type="checkbox" id="rv-assist" ${r.assist?'checked':''}>${t('need_assist')}</label>
+  <div class="field" style="margin-top:8px"><label for="rv-notes">${t('notes')}</label><input type="text" id="rv-notes" value="${esc(r.notes)}"></div>
+  <div class="acts">${S.rsvps[id]?`<button type="button" class="btn ghost" data-unrsvp="${id}">${t('cancel_rsvp')}</button>`:''}<button type="button" class="btn ghost" data-close>${t('cancel')}</button><button class="btn" type="submit">${I('check')}${t('confirm')}</button></div>`;
+  $('#rsvp-form').dataset.id=id;openDlg($('#dlg-rsvp'));
+}
+function openBuddy(){
+  $('#buddy-form').innerHTML=`<h2 id="buddy-h">${t('request_buddy')}</h2><p>${t('buddy_bar')}</p>
+  <div class="field"><label for="bd-ev">${S.lang==='hi'?'किस कार्यक्रम के लिए?':'For which event?'}</label><select id="bd-ev"><option>${S.lang==='hi'?'कोई भी आगामी कार्यक्रम':'Any upcoming event'}</option>${EVENTS.filter(e=>e.mode!=='online').map(e=>`<option>${esc(e.name)}</option>`).join('')}</select></div>
+  <label class="check"><input type="checkbox" id="bd-walk">${S.lang==='hi'?'चलने में सहारा चाहिए':'I would like a steady arm while walking'}</label>
+  <label class="check"><input type="checkbox" id="bd-pick">${S.lang==='hi'?'घर से साथ चलें':'Please pick me up from home'}</label>
+  <p class="small muted">${S.lang==='hi'?'केवल सत्यापित स्वयंसेवक ही संपर्क करेंगे। आप कभी भी रद्द कर सकते हैं।':'Only verified volunteers will reach out, by your chosen privacy setting. You can cancel any time.'}</p>
+  <div class="acts"><button type="button" class="btn ghost" data-close>${t('cancel')}</button><button class="btn" type="submit">${I('check')}${t('request_buddy')}</button></div>`;
+  openDlg($('#dlg-buddy'));
+}
+function openPrint(id){
+  const e=EVENTS.find(x=>x.id===id),r=S.rsvps[id];
+  $('#print-body').innerHTML=`<h2 id="print-h" class="noprint">${t('print')}</h2>
+  <div class="printcard" id="printcard"><div style="font-size:.9rem;color:#A13D4C;font-weight:700">HUMRAAHI CIRCLE · EVENT CARD</div>
+  <h2 style="color:#2B2118;margin-top:6px">${esc(e.name)}</h2>
+  <p style="font-size:1.1rem"><b>Date:</b> ${evDate(e)}<br><b>Time:</b> ${e.time}<br><b>Venue:</b> ${esc(e.place)}</p>
+  <p><b>Access:</b> ${e.a11y.map(esc).join(' · ')}</p>
+  ${r?`<p><b>Attending:</b> ${esc(r.name)}${r.buddy?'<br><b>Companion Buddy:</b> meeting at the entrance 15 minutes before the start':''}${r.assist?'<br><b>Transport / seating help:</b> requested':''}</p>`:''}
+  <p style="border-top:1px solid #ccc;padding-top:8px">Family contact: ______________________ &nbsp; Phone: ______________</p></div>
+  <p class="small muted noprint" style="margin-top:10px">${S.lang==='hi'?'अगर प्रिंट विंडो न खुले, तो विवरण कॉपी करके कहीं भी चिपकाएँ।':'If the print window does not open here, copy the details and paste them into a message or document.'}</p>
+  <div class="acts"><button class="btn ghost" data-close>${t('close')}</button><button class="btn ghost" id="copy-ev" data-ev="${id}">${S.lang==='hi'?'विवरण कॉपी करें':'Copy details'}</button><button class="btn" id="do-print">${I('print')}${S.lang==='hi'?'प्रिंट करें':'Print'}</button></div>`;
+  openDlg($('#dlg-print'));
+}
+
+let ob={step:1,int:[],mode:'both',buddy:'maybe'};
+function openOnb(){ob={step:1,...structuredClone(S.prefs)};renderOnb();openDlg($('#dlg-onb'))}
+function renderOnb(){
+  const st=ob.step;
+  const body=st===1?`<div class="pick" role="group">${INT.map(i=>`<button data-ob-int="${i}" aria-pressed="${ob.int.includes(i)}">${t(i)}</button>`).join('')}</div>`
+   :st===2?`<div class="pick" role="group">${['online','nearby','both'].map(m=>`<button data-ob-mode="${m}" aria-pressed="${ob.mode===m}">${t(m)}</button>`).join('')}</div>`
+   :`<div class="pick" role="group" style="grid-template-columns:1fr">${['yes','maybe','solo'].map(m=>`<button data-ob-buddy="${m}" aria-pressed="${ob.buddy===m}">${t(m)}</button>`).join('')}</div>`;
+  $('#onb').innerHTML=`<div class="steps" aria-hidden="true">${[1,2,3].map(n=>`<i class="${n<=st?'on':''}"></i>`).join('')}</div>
+  <p class="small muted">${t('step')} ${st} ${t('of')} 3</p>
+  <h2 id="onb-h">${t('ob'+st)}</h2>${st===1?`<p class="muted">${t('ob_intro')}</p>`:''}${body}
+  <div class="acts" style="justify-content:space-between"><button class="btn ghost" data-ob="skip">${t('skip')}</button><span class="row">${st>1?`<button class="btn ghost" data-ob="back">${t('back')}</button>`:''}${st<3?`<button class="btn" data-ob="next">${t('next')}</button>`:`<button class="btn" data-ob="done">${I('check')}${t('done')}</button>`}</span></div>`;
+}
+
+/* ---------- Dialog focus, trusted contact, prompts, weekly summary ---------- */
+let lastFocus=null;
+function openDlg(d){lastFocus=document.activeElement;d.showModal()}
+$$('dialog').forEach(d=>d.addEventListener('close',()=>{stopVN();if(lastFocus&&document.contains(lastFocus)){try{lastFocus.focus()}catch(e){}}}));
+function waNum(p){const d=String(p||'').replace(/\D/g,'');return d.length===10?'91'+d:(d.length===12&&d.startsWith('91'))?d:''}
+const fmtDEn=d=>d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+function trustedUrl(e){const r=S.rsvps[e.id]||{},nm=S.trusted.name?' '+S.trusted.name:'';
+  const msg=`Namaste${nm}! I'm attending "${e.name}" on ${fmtDEn(addD(e.d))}, ${e.time}.\nVenue: ${e.place}\n${r.buddy?`Companion buddy: ${r.buddyName||'a verified volunteer'} (verified volunteer), meeting me at the entrance 15 minutes before it starts.`:'Companion buddy: not needed this time.'}\nI'll message you when I'm back home.\n(Sent from Humraahi Circle)`;
+  return 'https://wa.me/'+waNum(S.trusted.phone)+'?text='+encodeURIComponent(msg)}
+function shareBtn(e){const at=S.rsvpShares[e.id];return `<a class="btn ghost sm" target="_blank" rel="noopener" data-share-rsvp="${e.id}" href="${trustedUrl(e)}">${I('wa')}${t('share_trusted')}${S.trusted.name?' · '+esc(S.trusted.name):''}</a>${at?`<span class="shared">${I('check')} ${L('WhatsApp opened','WhatsApp खोला गया')} · ${new Date(at).toLocaleDateString(S.lang==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short'})}</span>`:''}`}
+function teachRow(p){const b=TEACH[p.id];if(!b)return '';return `<div><div class="small muted" style="font-weight:600;margin-bottom:4px">${t('teach_share')}</div><div class="a11y">${b.map(x=>`<span class="tbadge">${I('star')}${esc(S.lang==='hi'?TEACH_HI[x]:x)}</span>`).join('')}</div></div>`}
+function sharePrompt(k){const di=dayIdx(),td=today.toDateString();const txt=k==='news'?NEWS[di%NEWS.length]:k==='memory'?MEMORY[di%MEMORY.length]:QOTD[di%QOTD.length];const pre={news:'Good news to share: ',memory:'Memory prompt: ',qotd:'Question of the Day: '}[k];S.promptShares={[td]:[...(S.promptShares[td]||[]),k]};sendMsg(pre+txt,'tea');toast(L('Shared with your Tea Circle in Humraahi Chat.','हमराही चैट में आपकी चाय मंडली के साथ साझा किया।'))}
+function openWeekly(){
+  const tea=EVENTS[0],joined=CIRCLES.filter(c=>S.circles.includes(c.id)),nx=EVENTS.filter(e=>S.rsvps[e.id]).sort((a,b)=>a.d-b.d)[0],r=nx&&S.rsvps[nx.id],loc=S.lang==='hi'?'hi-IN':'en-IN';
+  const rng=`${today.toLocaleDateString(loc,{day:'numeric',month:'long'})} – ${addD(6).toLocaleDateString(loc,{day:'numeric',month:'long'})}`;
+  $('#print-body').innerHTML=`<h2 id="print-h" class="noprint">${t('weekly')}</h2>
+  <div class="printcard lp" id="weekcard">
+   <div style="font-size:18px;color:#A13D4C;font-weight:700">${L('HUMRAAHI CIRCLE · MY WEEK','हमराही सर्कल · मेरा सप्ताह')}</div>
+   <h2 style="color:#2B2118;margin:6px 0 4px">${rng}</h2>
+   <h3>${I('clock')} ${L('Tea Circle','चाय मंडली')}</h3>
+   <p>${esc(evName(tea))}<br>${L('Today','आज')}, ${tea.time}<br>${esc(tea.place)}${S.rsvps.tea?`<br><b>${L('You are attending.','आप शामिल हो रहे हैं।')}</b>`:''}</p>
+   ${joined.length?`<p>${L('Your circles','आपकी मंडलियाँ')}: ${joined.map(c=>`${esc(S.lang==='hi'?c.hi:c.name)} (${esc(c.when)})`).join('; ')}</p>`:''}
+   <h3>${I('phone')} ${L('Weekly check-in call','साप्ताहिक हालचाल कॉल')}</h3>
+   <p>${S.calls.length?S.calls.map(c=>`${esc(c.day)}, ${esc(c.time)} · ${esc(c.with)}`).join('<br>'):L('No weekly call scheduled yet. You can set one in Virtual Connect.','अभी कोई साप्ताहिक कॉल तय नहीं। वर्चुअल मुलाक़ात में तय कर सकते हैं।')}</p>
+   <h3>${I('cal')} ${L('Next event you are attending','आपका अगला कार्यक्रम')}</h3>
+   <p>${nx?`${esc(evName(nx))}<br>${evDate(nx)}, ${nx.time}<br>${esc(nx.place)}${r.buddy?`<br>${L('Companion buddy','साथी बडी')}: ${esc(r.buddyName||'')}`:''}${r.assist?`<br>${L('Transport / seating help requested','आने-जाने / बैठने की मदद माँगी गई')}`:''}`:L('No RSVP yet. Browse Circles & Events whenever you like.','अभी कोई पुष्टि नहीं। जब चाहें मंडलियाँ और कार्यक्रम देखें।')}</p>
+   <h3>${I('phone')} ${L('Helplines','सहायता नंबर')}</h3>
+   <p>Elderline 14567 · ${L('Emergency','आपातकाल')} 112 · ${L('Cyber fraud','साइबर धोखाधड़ी')} 1930</p>
+  </div>
+  <p class="small muted noprint" style="margin-top:10px">${L('If the print window does not open here, copy the summary and paste it into a message or document.','अगर प्रिंट विंडो न खुले, तो सारांश कॉपी करके कहीं भी चिपकाएँ।')}</p>
+  <div class="acts"><button class="btn ghost" data-close>${t('close')}</button><button class="btn ghost" id="copy-week">${L('Copy summary','सारांश कॉपी करें')}</button><button class="btn" id="do-print">${I('print')}${L('Print','प्रिंट करें')}</button></div>`;
+  openDlg($('#dlg-print'));
+}
+
+/* ---------- Voice notes: real recording where allowed, simulated otherwise ---------- */
+let vnRec=null,vnPlay=null;const VNREG={},VNBLOB={};
+const fmtT=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+function vnRecBtn(tg,compact){const on=!!(vnRec&&vnRec.target===tg),lbl=on?t('stop_rec'):t('rec_vn');return `<button type="button" class="btn ghost sm" data-vn="${tg}" data-on="${on}" aria-label="${lbl}" ${compact?'style="flex:none"':''}>${I('rec')}<span class="${compact?'sr':''}" data-vnlbl>${lbl}</span></button>`}
+function updRecUI(){$$('[data-vn]').forEach(b=>{const on=!!(vnRec&&vnRec.target===b.dataset.vn);b.dataset.on=on;const lbl=on?t('stop_rec'):t('rec_vn');b.setAttribute('aria-label',lbl);const l=b.querySelector('[data-vnlbl]');if(l)l.textContent=on?lbl+' · '+fmtT((Date.now()-vnRec.start)/1000):lbl})}
+async function startRec(tg){
+  stopVN();stopSpeak();
+  const rec={target:tg,start:Date.now(),sim:true};vnRec=rec;
+  rec.tick=setInterval(()=>{updRecUI();if(Date.now()-rec.start>60000)stopRec()},500);updRecUI();
+  const simMsg=L("The microphone isn't available here, so this voice note is simulated. Press stop when you're done.",'यहाँ माइक्रोफ़ोन उपलब्ध नहीं, इसलिए यह नमूना (सिम्युलेटेड) वॉइस नोट है। पूरा होने पर रोकें दबाएँ।');
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder){
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});if(vnRec!==rec){st.getTracks().forEach(x=>x.stop());return}
+      const mr=new MediaRecorder(st);rec.mr=mr;rec.st=st;rec.chunks=[];rec.sim=false;mr.ondataavailable=e=>{if(e.data&&e.data.size)rec.chunks.push(e.data)};mr.start();
+      toast(L('Recording… press stop when you are done.','रिकॉर्डिंग हो रही है… पूरा होने पर रोकें दबाएँ।'))}
+    catch(e){if(vnRec===rec)toast(simMsg)}
+  }else toast(simMsg);
+}
+function stopRec(){
+  if(!vnRec)return;const r=vnRec;vnRec=null;clearInterval(r.tick);
+  const note={id:'vn'+Date.now(),dur:Math.max(1,Math.round((Date.now()-r.start)/1000)),sim:r.sim};
+  const finish=()=>{S.vnDraft[r.target]=note;save();render();toast(L('Voice note ready. Press play to listen before sending.','वॉइस नोट तैयार है। भेजने से पहले चलाकर सुन लें।'))};
+  if(r.mr){r.mr.onstop=()=>{try{r.st.getTracks().forEach(x=>x.stop())}catch(e){}const blob=new Blob(r.chunks,{type:r.mr.mimeType||'audio/webm'});if(!blob.size){note.sim=true;finish();return}VNBLOB[note.id]=URL.createObjectURL(blob);if(blob.size<350000){const fr=new FileReader();fr.onload=()=>{note.data=fr.result;finish()};fr.onerror=finish;fr.readAsDataURL(blob)}else{note.big=true;finish()}};try{r.mr.stop()}catch(e){note.sim=true;finish()}}
+  else finish();
+}
+function vnBar(note,key){VNREG[key]=note;const has=VNBLOB[note.id]||note.data;const tag=note.sim?L('Simulated','सिम्युलेटेड'):(has?'':L('Audio kept for one visit only','ऑडियो केवल एक बार के लिए रखा गया'));
+  return `<div class="vn" data-vnkey="${key}"><button type="button" class="vnplay" data-vnplay="${key}" aria-label="${L('Play voice note','वॉइस नोट चलाएँ')}">${I('play')}</button><div class="vntrack" aria-hidden="true"><i></i></div><span class="vntime">0:00 / ${fmtT(note.dur)}</span>${tag?`<span class="vntag">${tag}</span>`:''}</div>`}
+function vnSet(key,pct,sec){const b=document.querySelector(`[data-vnkey="${key}"]`);if(!b)return;b.querySelector('.vntrack i').style.width=(pct*100).toFixed(1)+'%';b.querySelector('.vntime').textContent=fmtT(sec)+' / '+fmtT(VNREG[key].dur)}
+function vnBtn(key,on){const b=document.querySelector(`[data-vnplay="${key}"]`);if(b){b.innerHTML=I(on?'pause':'play');b.setAttribute('aria-label',on?L('Pause','रोकें'):L('Play voice note','वॉइस नोट चलाएँ'))}}
+function playVN(key){
+  const note=VNREG[key];if(!note)return;
+  if(vnPlay&&vnPlay.key===key){stopVN();return}
+  stopVN();stopSpeak();const pl={key};vnPlay=pl;vnBtn(key,true);
+  const sim=()=>{const st=Date.now();pl.iv=setInterval(()=>{const sec=(Date.now()-st)/1000;if(sec>=note.dur){vnSet(key,1,note.dur);stopVN();return}vnSet(key,sec/note.dur,sec)},200)};
+  const src=VNBLOB[note.id]||note.data;
+  if(src&&!note.sim){try{const a=new Audio(src);pl.a=a;a.ontimeupdate=()=>{const d=isFinite(a.duration)&&a.duration>0?a.duration:note.dur;vnSet(key,Math.min(1,a.currentTime/d),a.currentTime)};a.onended=()=>{vnSet(key,1,note.dur);if(vnPlay===pl)stopVN()};a.play().catch(()=>{if(vnPlay===pl)sim()})}catch(e){sim()}}
+  else sim();
+}
+function stopVN(){if(!vnPlay)return;const pl=vnPlay;vnPlay=null;clearInterval(pl.iv);try{pl.a&&pl.a.pause()}catch(e){}vnBtn(pl.key,false)}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(b.hasAttribute('data-vn')){if(vnRec&&vnRec.target===d.vn)stopRec();else{if(vnRec)stopRec();startRec(d.vn)}}
+  else if(d.vnplay){playVN(d.vnplay)}
+  else if(d.vndel){S.vnDraft[d.vndel]=null;save();render();toast(L('Voice note removed.','वॉइस नोट हटाया गया।'))}
+  else if(b.hasAttribute('data-vnsend')){const n=S.vnDraft.chat;if(n){S.vnDraft.chat=null;sendMsg('',active,n)}}
+  else if(d.prompt){sharePrompt(d.prompt)}
+  else if(b.id==='say-hello'){const td=today.toDateString();S.greetDone=td;S.greetSaid=td;sendMsg(L('Namaste everyone! Wishing you all a peaceful day.','सभी को नमस्ते! आप सबका दिन शुभ हो।'),'tea');toast(L('Your hello is in the Tea Circle chat.','आपका नमस्ते चाय मंडली चैट में पहुँच गया।'))}
+  else if(b.id==='greet-later'){S.greetDone=today.toDateString();save();render()}
+  else if(b.id==='weekly'){openWeekly()}
+  else if(b.id==='copy-week'){const tx=$('#weekcard')?.innerText||'';navigator.clipboard?.writeText(tx).then(()=>toast(L('Summary copied.','सारांश कॉपी हो गया।')),()=>toast(L('Could not copy here. Please select the text instead.','यहाँ कॉपी नहीं हो सका। कृपया टेक्स्ट चुनकर कॉपी करें।')))}
+  else if(d.shareRsvp){S.rsvpShares[d.shareRsvp]=new Date().toISOString();save();toast(L('WhatsApp opened with your RSVP details. You choose whether to send it.','आपके कार्यक्रम का विवरण WhatsApp में खुला। भेजना है या नहीं, आप तय करें।'));setTimeout(render,500)}
+  else if(d.botmode){S.botMode=d.botmode;save();fresh=true;render();$('#chat-in')?.focus()}
+  else if(d.lang){S.lang=d.lang;save();render();toast(S.lang==='hi'?'भाषा: हिंदी':'Language: English')}
+  else if(d.fs){S.fs=d.fs;save();render();toast(d.fs==='l'?(S.lang==='hi'?'बड़े अक्षर':'Larger text'):d.fs==='s'?(S.lang==='hi'?'छोटे अक्षर':'Smaller text'):(S.lang==='hi'?'सामान्य अक्षर':'Normal text'))}
+  else if(b.id==='open-prefs')openOnb();
+  else if(b.id==='open-privacy'){if(cur!=='wellbeing'){location.hash='wellbeing'}setTimeout(()=>{const p=$('#privacy');p&&p.scrollIntoView({behavior:'smooth'});p&&p.querySelector('button')?.focus({preventScroll:true})},60)}
+  else if(d.mood){S.mood={m:d.mood,d:today.toDateString()};save();render();toast(t('mood_saved'));if(d.mood==='low'||d.mood==='tired')setTimeout(()=>toast(S.lang==='hi'?'जब मन हो, सुकून कोना या हमराही चैट आपके लिए है।':'Whenever you like, the Well-being corner and Humraahi Chat are here for you.'),900)}
+  else if(d.listen){speak(textFor(d.listen),b)}
+  else if(d.mic){toggleMic(b)}
+  else if(d.filt){filt=d.filt;render()}
+  else if(d.connect){if(!S.friends.includes(d.connect)){S.friends.push(d.connect);ensureChat(d.connect)}save();render();toast(`${person(d.connect).name} ${S.lang==='hi'?'अब आपके हमराही हैं। हमराही चैट में संदेश भेजें।':'is now your Humraahi. Say hello in Humraahi Chat.'}`)}
+  else if(d.openChat){active=d.openChat}
+  else if(d.circle){const i=S.circles.indexOf(d.circle),c=CIRCLES.find(x=>x.id===d.circle);if(i>-1){S.circles.splice(i,1);toast(`${S.lang==='hi'?'आपने छोड़ा':'You left'}: ${c.name}`)}else{S.circles.push(d.circle);toast(`${S.lang==='hi'?'स्वागत है':'Welcome to'} ${c.name}`)}save();render()}
+  else if(d.rsvp){openRsvp(d.rsvp)}
+  else if(d.unrsvp){delete S.rsvps[d.unrsvp];save();$('#dlg-rsvp').close();render();toast(S.lang==='hi'?'पुष्टि रद्द की गई।':'RSVP cancelled. No problem at all.')}
+  else if(d.print){openPrint(d.print)}
+  else if(b.id==='do-print'){try{window.print()}catch(err){toast('Printing is not available here. Use Copy details instead.')}}
+  else if(b.id==='copy-ev'){const tx=waText(EVENTS.find(x=>x.id===d.ev));navigator.clipboard?.writeText(tx).then(()=>toast(S.lang==='hi'?'विवरण कॉपी हो गया।':'Details copied.'),()=>toast('Could not copy here. Please select the text instead.'))}
+  else if('close' in d){b.closest('dialog').close()}
+  else if(d.chat){active=d.chat;fresh=true;render();$('#chat-in')?.focus()}
+  else if(d.qr){sendMsg(d.qr)}
+  else if(d.callpick){callPick=d.callpick;render()}
+  else if(d.start){call={who:callPick,type:d.start,start:Date.now(),connected:false,mute:false,cam:true};render();setTimeout(()=>{if(call){call.connected=true;call.start=Date.now();render();toast(`${S.lang==='hi'?'जुड़ गए':'Connected with'} ${person(call.who).name}`)}},2200)}
+  else if(d.call){if(d.call==='end'){clearInterval(callTimer);const n=person(call.who).name;call=null;render();toast(`${S.lang==='hi'?'कॉल समाप्त':'Call ended'} · ${n}`)}else{call[d.call]=!call[d.call];render()}}
+  else if(d.uncall){S.calls.splice(+d.uncall,1);save();render();toast(S.lang==='hi'?'कॉल हटाई गई।':'Check-in call removed.')}
+  else if(b.id==='aff-next'){S.affIdx=((S.affIdx??(Math.floor(today.getTime()/864e5)%AFFIRM.length))+1)%AFFIRM.length;save();render()}
+  else if(b.id==='btoggle'){if(bOn){stopBreath();b.innerHTML=I('clock')+t('start');$('#bphase').textContent=S.lang==='hi'?'जब चाहें फिर शुरू करें':'Paused. Start again whenever you like'}else{bOn=true;bPhase=0;b.innerHTML=I('x')+t('pause');breathStep()}}
+  else if(d.pv){S.privacy[d.pv]=d.val;save();$$(`[data-pv="${d.pv}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));toast(S.lang==='hi'?'गोपनीयता सेटिंग सहेजी गई।':'Privacy setting saved.')}
+  else if(d.obInt){const i=ob.int.indexOf(d.obInt);i>-1?ob.int.splice(i,1):ob.int.push(d.obInt);renderOnb()}
+  else if(d.obMode){ob.mode=d.obMode;renderOnb()}
+  else if(d.obBuddy){ob.buddy=d.obBuddy;renderOnb()}
+  else if(d.ob){if(d.ob==='next')ob.step++;else if(d.ob==='back')ob.step--;else{S.onb=true;if(d.ob==='done'){S.prefs={int:ob.int,mode:ob.mode,buddy:ob.buddy};toast(S.lang==='hi'?'आपकी पसंद सहेज ली गई। मेल खाते सुझाव चिह्नित हैं।':'Preferences saved. Matching circles and events are now highlighted.')}save();$('#dlg-onb').close();render();return}renderOnb()}
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='buddy-toggle'){if(el.checked){el.checked=false;openBuddy()}else{S.buddyReq=null;save();render();toast(S.lang==='hi'?'साथी बडी अनुरोध रद्द किया गया।':'Companion Buddy request withdrawn.')}}
+  else if(el.id==='pv-city'||el.id==='pv-online'){S.privacy[el.id==='pv-city'?'city':'online']=el.checked;save();toast(S.lang==='hi'?'गोपनीयता सेटिंग सहेजी गई।':'Privacy setting saved.')}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;fresh=true;
+  if(f.id==='story-form'){const s={id:'u'+Date.now(),name:$('#st-name').value.trim(),title:$('#st-title').value.trim(),body:$('#st-body').value.trim(),mine:true};if(!s.name||!s.title||!s.body){fresh=false;return}if(S.vnDraft.story){s.vn=S.vnDraft.story;S.vnDraft.story=null}S.stories.unshift(s);save();render();toast(S.lang==='hi'?'आपकी कहानी प्रकाशित हो गई। धन्यवाद!':'Your story is published. Thank you for sharing!')}
+  else if(f.id==='rsvp-form'){const id=f.dataset.id;const prev=S.rsvps[id],bd=$('#rv-buddy').checked;S.rsvps[id]={name:$('#rv-name').value.trim(),buddy:bd,buddyName:bd?((prev&&prev.buddyName)||BUDDIES[EVENTS.findIndex(x=>x.id===id)%BUDDIES.length]):'',assist:$('#rv-assist').checked,notes:$('#rv-notes').value.trim()};save();$('#dlg-rsvp').close();render();toast((S.lang==='hi'?'पुष्टि हो गई':"You're on the list")+(S.rsvps[id].buddy?(S.lang==='hi'?' · साथी बडी आपसे संपर्क करेगा।':' · A Companion Buddy will contact you.'):'.'))}
+  else if(f.id==='buddy-form'){S.buddyReq={event:$('#bd-ev').value,walk:$('#bd-walk').checked,pick:$('#bd-pick').checked};save();$('#dlg-buddy').close();render();toast(S.lang==='hi'?'अनुरोध भेजा गया। एक सत्यापित स्वयंसेवक संपर्क करेगा।':'Request sent. A verified volunteer will be in touch.')}
+  else if(f.id==='compose'){const i=$('#chat-in');const v=i.value;i.value='';sendMsg(v)}
+  else if(f.id==='tech-form'){S.tech.unshift({who:S.lang==='hi'?'आप':'You',what:$('#tb-what').value,when:$('#tb-when').value});save();render();toast(S.lang==='hi'?'सत्र बुक हुआ। एक छात्र टेक बडी संपर्क करेगा।':'Session booked. A student tech buddy will message you.')}
+  else if(f.id==='teach-form'){S.teach.unshift({who:S.lang==='hi'?'आप':'You',what:$('#tc-skill').value.trim()});save();render();toast(S.lang==='hi'?'धन्यवाद! आपकी पेशकश बोर्ड पर है।':'Thank you! Your offer is on the board.')}
+  else if(f.id==='trusted-form'){const nm=$('#tr-name').value.trim(),ph=$('#tr-phone').value.trim();if(ph&&!waNum(ph)){$('#tr-err').textContent=L('Please enter a 10-digit mobile number, or leave it empty.','कृपया 10 अंकों का मोबाइल नंबर लिखें, या ख़ाली छोड़ दें।');$('#tr-phone').focus();fresh=false;return}S.trusted={name:nm,phone:ph};save();render();toast(L('Trusted contact saved in this browser.','भरोसेमंद व्यक्ति इसी ब्राउज़र में सहेजा गया।'))}
+  else if(f.id==='sched-form'){const w=$('#sc-with');S.calls.push({with:w.options[w.selectedIndex].text,day:$('#sc-day').value,time:$('#sc-time').value});save();render();toast(S.lang==='hi'?'साप्ताहिक कॉल तय हो गई।':'Weekly check-in call saved.')}
+});
+$('#dlg-onb').addEventListener('cancel',()=>{S.onb=true;save()});
+
+document.addEventListener('keydown',e=>{
+  const el=e.target;
+  if(el.id==='chat-in'){
+    if(e.key==='Enter'&&el.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();el.form.requestSubmit?el.form.requestSubmit():el.form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}
+    else if(e.key==='Escape'&&el.value){e.preventDefault();el.value=''}
+  }
+  if(e.key==='Escape'&&vnRec&&!document.querySelector('dialog[open]'))stopRec();
+});
+document.addEventListener('input',e=>{if(e.target.id==='tr-phone'){const er=$('#tr-err');if(er)er.textContent=''}});
+
+/* ---------- Boot ---------- */
+function start(){
+  S=load();go();
+  if(!S.onb)setTimeout(openOnb,500);
+    if(window.claude?.use){
+    window.claude.use('tts').then(x=>{TTS=x}).catch(()=>{});
+    window.claude.use('dictation').then(x=>{if(!x)return;DICT=x;
+      x.onPartial?.(()=>{});
+      x.onFinal(({text})=>{if(micTarget)appendTo(micTarget,text)});
+      x.onState(({state})=>{if(state==='idle')micOff()});
+    }).catch(()=>{});
+  }
+}
+start();
+}
+</script>
+<style>input[type=text],input[type=time],select,textarea,.filters button,.optrow button,.pick button,.moods button{border-color:var(--line-strong)}.filters button[aria-pressed=true],.optrow button[aria-pressed=true],.pick button[aria-pressed=true],.moods button[aria-pressed=true]{border-color:var(--teal)}input:focus,select:focus,textarea:focus{border-color:var(--teal)}.m.them{border:1px solid var(--line)}.bnav{display:none}
+@media(max-width:760px){nav.tabs{display:none}.bnav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(43,33,24,.08);padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}.bnav a{display:grid;justify-items:center;align-content:center;gap:2px;min-height:58px;padding:4px 1px;border-radius:12px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;line-height:1.1;text-align:center}.bnav a svg.i{width:24px;height:24px}.bnav a[aria-current=page]{color:var(--teal);background:var(--soft)}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#toasts{bottom:calc(82px + env(safe-area-inset-bottom))}.chat{min-height:0}.msgs{max-height:58vh}footer{padding-bottom:20px}}
+@media(hover:hover){.btn:hover{filter:brightness(.93)}.btn.ghost:hover{background:var(--soft);filter:none}.filters button:hover,.optrow button:hover,.pick button:hover,.moods button:hover,.chips button:hover{border-color:var(--teal)}.chips button:hover{background:var(--soft)}.citem:hover{background:var(--soft)}.card.ev:hover,.card.prof:hover,.card.circle:hover{border-color:var(--line-strong)}.seg button:not([aria-pressed=true]):hover,.modes button:not([aria-pressed=true]):hover{background:var(--soft)}.vnplay:hover{filter:brightness(.9)}}
+.greet{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:var(--warm);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:20px}
+.prompts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:14px}
+.prompt{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}.prompt p{font-size:1.08rem;margin:0;font-weight:500}
+.tbadge{display:inline-flex;align-items:center;gap:.3em;padding:.2em .7em;border-radius:8px;background:var(--warm);color:var(--terra-ink);font-size:.82rem;font-weight:700;border:1px solid #EAD9A6}
+.chip.comf{background:var(--card);border:1px solid var(--line-strong)}
+.shared{display:inline-flex;align-items:center;gap:.3em;font-size:.85rem;color:var(--muted)}
+.vnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.vnslot{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vn{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:999px;padding:4px 14px 4px 4px;max-width:440px;white-space:normal}
+.vnplay{width:44px;height:44px;border-radius:50%;border:0;background:var(--teal);color:var(--on-teal);display:grid;place-items:center;cursor:pointer;flex:none}
+.vntrack{flex:1;height:8px;border-radius:9px;background:var(--line-strong);overflow:hidden;min-width:60px}.vntrack i{display:block;height:100%;width:0;background:var(--teal)}
+.vntime{font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}.vntag{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.m.me .vn{background:rgba(255,255,255,.16)}.m.me .vnplay{background:#fff;color:var(--teal)}.m.me .vntrack{background:rgba(255,255,255,.4)}.m.me .vntrack i{background:#fff}.m.me .vntag{color:inherit;opacity:.9}
+[data-vn][data-on=true]{background:#B42318;border-color:#B42318;color:#fff}[data-vn][data-on=true] .sr{position:static;width:auto;height:auto;clip:auto}
+.vnprev{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px 0}
+.modes{display:inline-flex;flex-wrap:wrap;border:2px solid var(--teal);border-radius:12px;overflow:hidden;margin-top:8px}.modes button{display:inline-flex;align-items:center;gap:.35em;min-height:44px;padding:0 .9em;border:0;background:var(--card);color:var(--teal);font-weight:700;cursor:pointer}.modes button[aria-pressed=true]{background:var(--teal);color:var(--on-teal)}
+.scamintro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.95rem}
+.m.scam{border:1px solid var(--line);border-left:6px solid var(--accent-line);max-width:92%}.m.scam.risky{border-left-color:#B42318}.m.scam.ok{border-left-color:#2F6B3F}
+.verdict{display:inline-block;padding:.15em .7em;border-radius:8px;font-weight:700}.verdict.risky{background:#B42318;color:#fff}.verdict.caution{background:var(--terra);color:var(--ink)}.verdict.ok{background:#E3F0E6;color:#1F5130}
+.cmain{display:flex;flex-direction:column}.cmain .msgs{flex:1}
+.compose{flex-wrap:wrap;align-items:flex-end}.compose #chat-in{flex:1 1 180px;width:auto}.compose textarea#chat-in{min-height:76px}
+.lp{font-size:24px;line-height:1.45}.lp h2{font-size:32px}.lp h3{font-size:25px;margin:18px 0 4px;color:#2B2118;display:flex;gap:8px;align-items:center}.lp p{margin:0 0 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.mic[data-on=true] .sr{position:static;width:auto;height:auto;clip:auto}</style>
+</body>
+</html>
